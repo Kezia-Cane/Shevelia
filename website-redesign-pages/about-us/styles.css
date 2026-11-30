@@ -225,7 +225,7 @@ h3 { font-size:clamp(23px,2.2vw,32px); line-height:1.05; letter-spacing:-.025em;
   .product-choice__help .text-link{display:inline-block;margin-left:0}
 }
 
-/* Match the approved homepage Black Friday popup. */
+/* Match the approved homepage End-of-Year Sale popup. */
 .bf-modal__actions{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
 .bf-modal__actions .bf-modal__cta{margin-top:0;border:0;cursor:pointer}
 .bf-modal__actions .bf-modal__cta:last-child{border:1px solid #2d2541;background:transparent;color:#2d2541}
@@ -382,7 +382,7 @@ h3 { font-size:clamp(23px,2.2vw,32px); line-height:1.05; letter-spacing:-.025em;
   .principles .section-head>p:last-child{font-size:16px}
 }
 
-/* Keep About-page outcome hooks legible over shared Black Friday defaults. */
+/* Keep About-page outcome hooks legible over shared End-of-Year Sale defaults. */
 body .bf-product-cta-row{
   grid-template-columns:repeat(2,minmax(0,1fr))!important;
   align-items:start!important;

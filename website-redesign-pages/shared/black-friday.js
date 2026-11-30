@@ -44,14 +44,14 @@
 
   const markup = `
     <div class="bf-modal" data-bf-modal hidden>
-      <button class="bf-modal__scrim" type="button" aria-label="Close Black Friday promotion" data-bf-close></button>
+      <button class="bf-modal__scrim" type="button" aria-label="Close End-of-Year Sale promotion" data-bf-close></button>
       <section class="bf-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="bf-modal-title">
-        <button class="bf-modal__close" type="button" aria-label="Close Black Friday promotion" data-bf-close>×</button>
+        <button class="bf-modal__close" type="button" aria-label="Close End-of-Year Sale promotion" data-bf-close>×</button>
         <div class="bf-modal__media">
           <img src="${campaignImage}" alt="Shevelia Menopause Balance and Daily Slim on a lavender campaign set">
         </div>
         <div class="bf-modal__content">
-          <p class="bf-modal__eyebrow">BLACK FRIDAY · UP TO 75% OFF</p>
+          <p class="bf-modal__eyebrow">END-OF-YEAR SALE · UP TO 75% OFF</p>
           <h2 id="bf-modal-title">Feel<br><span>like yourself again.</span></h2>
           <div class="bf-modal__benefits" aria-label="Product benefits">
             <section class="bf-product-benefits" aria-labelledby="daily-slim-benefits">

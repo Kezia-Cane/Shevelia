@@ -183,7 +183,7 @@ h3 { font-size: clamp(24px, 2.4vw, 36px); line-height: 1.03; letter-spacing: -.0
 .payment-badge-shop { background: #5a31f4; color: #fff; }
 .payment-badge-discover { font-size: 6px; }
 
-/* Match the approved homepage and About page Black Friday popup. */
+/* Match the approved homepage and About page End-of-Year Sale popup. */
 .bf-modal__actions { margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
 .bf-modal__actions .bf-modal__cta { margin-top: 0; border: 0; cursor: pointer; }
 .bf-modal__actions .bf-modal__cta:last-child { border: 1px solid #2d2541; background: transparent; color: #2d2541; }

@@ -369,7 +369,7 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
 [data-link-pending]{position:relative}
 [data-link-pending]::after{content:'';position:absolute;inset:-4px;border-radius:inherit}
 
-/* Homepage-specific Black Friday product choices. */
+/* Homepage-specific End-of-Year Sale product choices. */
 .bf-modal__actions{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
 .bf-modal__actions .bf-modal__cta{margin-top:0;border:0;cursor:pointer}
 .bf-modal__actions .bf-modal__cta:last-child{border:1px solid #2d2541;background:transparent;color:#2d2541}
@@ -2008,6 +2008,32 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
     filter:drop-shadow(0 16px 24px rgba(12,8,24,.3));
   }
 }
+
+/* Final image sizing override: keep both supplied square compositions intact. */
+@media(min-width:821px){
+  .manifesto-product,
+  .daily-spotlight__product{
+    width:min(100%,320px);
+    height:auto;
+    aspect-ratio:1;
+    object-fit:cover;
+    object-position:center;
+    margin:0;
+  }
+  .daily-spotlight__product{justify-self:center;}
+}
+
+@media(max-width:820px){
+  .manifesto-product,
+  .daily-spotlight__product{
+    width:100%;
+    height:auto;
+    aspect-ratio:1;
+    object-fit:cover;
+    object-position:center;
+    margin:0;
+  }
+}
 @media(max-width:820px){
   .daily-spotlight{grid-template-columns:minmax(0,1fr);gap:20px;overflow:hidden}
   .daily-spotlight>h2,.daily-spotlight__notes,.daily-spotlight__product{grid-column:1}
@@ -2142,6 +2168,58 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
   .finale{height:clamp(420px,100vw,470px);min-height:420px}
   .finale-copy{top:32px}
   .finale-actions{margin-top:18px}
+}
+
+/* Homepage product imagery: use the full square compositions without awkward cropping. */
+@media(min-width:821px){
+  .manifesto-product,
+  .daily-spotlight__product{
+    width:min(100%,320px);
+    height:auto;
+    aspect-ratio:1;
+    object-fit:cover;
+    object-position:center;
+    border-radius:14px;
+  }
+}
+
+@media(max-width:820px){
+  .manifesto,
+  .daily-spotlight{
+    grid-template-columns:minmax(145px,.92fr) minmax(0,1.08fr);
+    grid-template-rows:auto auto;
+    column-gap:16px;
+    overflow:hidden;
+  }
+  .manifesto-product,
+  .daily-spotlight__product{
+    width:100%;
+    height:auto;
+    aspect-ratio:1;
+    max-width:none;
+    object-fit:cover;
+    object-position:center;
+    margin:0;
+    border-radius:12px;
+  }
+  .manifesto-product{grid-column:2;grid-row:1/3;justify-self:stretch;}
+  .manifesto h2,.manifesto-notes{grid-column:1;}
+  .daily-spotlight__product{grid-column:1;grid-row:1/3;justify-self:stretch;}
+  .daily-spotlight>h2,.daily-spotlight__notes{grid-column:2;padding-left:0;}
+}
+
+@media(max-width:520px){
+  .manifesto,
+  .daily-spotlight{
+    grid-template-columns:minmax(132px,.9fr) minmax(0,1.1fr);
+    column-gap:12px;
+    padding-inline:16px;
+  }
+}
+
+@media(max-width:380px){
+  .manifesto,
+  .daily-spotlight{grid-template-columns:minmax(120px,.9fr) minmax(0,1.1fr);column-gap:10px;padding-inline:14px;}
 }
 
 /* Mirror the Menopause Balance editorial layout: bottle, copy, then headline. */

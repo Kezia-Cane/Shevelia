@@ -89,6 +89,7 @@
 }
 
 .bf-announcement {
+  --bf-announcement-font-size: 12px;
   position: relative;
   height: 34px;
   min-height: 34px;
@@ -134,7 +135,7 @@
   border: 0;
   border-radius: 0;
   color: #fcf9f4;
-  font-size: 12px;
+  font-size: var(--bf-announcement-font-size);
   font-weight: 700;
   letter-spacing: .12em;
   line-height: 1;
@@ -142,14 +143,14 @@
 
 .bf-announcement__message {
   color: #fcf9f4;
-  font-size: 12px;
+  font-size: var(--bf-announcement-font-size);
   font-weight: 600;
   letter-spacing: .16em;
 }
 
 .bf-announcement__countdown {
   color: #fcf9f4;
-  font-size: 12px;
+  font-size: var(--bf-announcement-font-size);
   font-weight: 500;
   letter-spacing: .02em;
   font-variant-numeric: tabular-nums;
@@ -164,7 +165,7 @@
   background: transparent;
   color: #f5c95a;
   font: inherit;
-  font-size: 8px;
+  font-size: var(--bf-announcement-font-size);
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -391,18 +392,18 @@
 body.bf-modal-open { overflow: hidden; }
 
 @media (max-width: 1280px) {
-  .bf-announcement { padding-inline: 16px; gap: 12px; }
+  .bf-announcement { --bf-announcement-font-size: 11px; padding-inline: 16px; gap: 12px; }
   .bf-announcement__label,
   .bf-announcement__message,
   .bf-announcement__countdown { font-size: 11px; letter-spacing: .08em; }
 }
 
 @media (max-width: 760px) {
-  .bf-announcement { height: auto; min-height: 52px; padding: 7px 10px; gap: 6px 12px; justify-content: center; flex-wrap: wrap; white-space: nowrap; }
+  .bf-announcement { --bf-announcement-font-size: clamp(10px, 2.8vw, 11px); height: auto; min-height: 52px; padding: 7px 10px; gap: 6px 10px; justify-content: center; flex-wrap: wrap; white-space: nowrap; }
   .bf-announcement__label,
   .bf-announcement__message,
   .bf-announcement__countdown { font-size: 11px; letter-spacing: .06em; }
-  .bf-announcement__action { font-size: 9px; }
+  .bf-announcement__action { font-size: 11px; letter-spacing: .06em; }
 
   .bf-modal { padding: 14px; }
   .bf-modal__dialog {
@@ -432,6 +433,11 @@ body.bf-modal-open { overflow: hidden; }
 }
 
 @media (max-width: 440px) {
+  .bf-announcement { --bf-announcement-font-size: 10px; gap: 5px 8px; }
+  .bf-announcement__label,
+  .bf-announcement__message,
+  .bf-announcement__countdown,
+  .bf-announcement__action { font-size: 10px; letter-spacing: .04em; }
   .bf-product-benefits--cta ul { grid-template-columns: minmax(0, 1fr); gap: 9px; }
 }
 
