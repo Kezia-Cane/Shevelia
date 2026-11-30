@@ -2246,3 +2246,81 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
   }
   .daily-spotlight>h2{grid-column:3;grid-row:1;max-width:13ch;margin:0;font-size:clamp(48px,4.8vw,70px)}
 }
+
+/* Subtle desktop hover feedback for the homepage editorial links. */
+@media (min-width: 821px) and (hover: hover) and (pointer: fine) {
+  #philosophy > .philosophy-link,
+  #questions .questions-intro > .text-link,
+  .site-footer .footer-note > .text-link,
+  .manifesto-notes > .text-link,
+  .daily-spotlight__notes > .text-link {
+    transition: transform 180ms ease, color 180ms ease;
+    transform-origin: left center;
+  }
+
+  #philosophy > .philosophy-link:hover,
+  #questions .questions-intro > .text-link:hover,
+  .site-footer .footer-note > .text-link:hover,
+  .manifesto-notes > .text-link:hover,
+  .daily-spotlight__notes > .text-link:hover,
+  #philosophy > .philosophy-link:focus-visible,
+  #questions .questions-intro > .text-link:focus-visible,
+  .site-footer .footer-note > .text-link:focus-visible,
+  .manifesto-notes > .text-link:focus-visible,
+  .daily-spotlight__notes > .text-link:focus-visible {
+    transform: translateY(-2px);
+  }
+
+  #philosophy > .philosophy-link span,
+  #questions .questions-intro > .text-link span,
+  .site-footer .footer-note > .text-link span,
+  .manifesto-notes > .text-link span,
+  .daily-spotlight__notes > .text-link span {
+    display: inline-block;
+    transition: transform 180ms ease;
+  }
+
+  #philosophy > .philosophy-link:hover span,
+  #questions .questions-intro > .text-link:hover span,
+  .site-footer .footer-note > .text-link:hover span,
+  .manifesto-notes > .text-link:hover span,
+  .daily-spotlight__notes > .text-link:hover span,
+  #philosophy > .philosophy-link:focus-visible span,
+  #questions .questions-intro > .text-link:focus-visible span,
+  .site-footer .footer-note > .text-link:focus-visible span,
+  .manifesto-notes > .text-link:focus-visible span,
+  .daily-spotlight__notes > .text-link:focus-visible span {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #philosophy > .philosophy-link,
+  #questions .questions-intro > .text-link,
+  .site-footer .footer-note > .text-link,
+  .manifesto-notes > .text-link,
+  .daily-spotlight__notes > .text-link,
+  #philosophy > .philosophy-link span,
+  #questions .questions-intro > .text-link span,
+  .site-footer .footer-note > .text-link span,
+  .manifesto-notes > .text-link span,
+  .daily-spotlight__notes > .text-link span {
+    transition: none;
+  }
+}
+
+/* Keep the two luxury homepage CTAs compact on mobile without stacking the label and arrow. */
+@media (max-width: 820px) {
+  body .hero-product-actions > a.shv-cta-luxury,
+  body .finale-actions > a.shv-cta-luxury {
+    width: fit-content !important;
+    min-width: 0;
+    min-height: 58px !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+}
+

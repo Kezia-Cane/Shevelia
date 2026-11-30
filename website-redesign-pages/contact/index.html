@@ -8,10 +8,48 @@
   <title>Contact Shevelia — Questions before you order</title>
   <link rel="icon" type="image/png" href="../shared/favicon.png">
   <link rel="stylesheet" href="../shared/brand-intro.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261130-1">
   <link rel="stylesheet" href="../shared/black-friday.css">
   <link rel="stylesheet" href="../shared/readability.css">
   <link rel="stylesheet" href="../shared/brand-details.css">
+  <link rel="stylesheet" href="../shared/luxury-cta.css?v=20261130-10">
+  <style>
+    body .product-spotlight__copy .bf-product-cta-stack > a.product-spotlight__cta.shv-cta-luxury--compact {
+      box-sizing: border-box !important;
+      width: fit-content !important;
+      max-width: 100% !important;
+      min-height: 58px !important;
+      padding: 6px 7px 6px 22px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 12px !important;
+      white-space: nowrap !important;
+    }
+    body .product-spotlight__copy .bf-product-cta-stack > a.product-spotlight__cta.shv-cta-luxury--compact > .shv-cta-arrow {
+      box-sizing: border-box !important;
+      width: 42px !important;
+      height: 42px !important;
+      flex: 0 0 42px !important;
+      display: inline-grid !important;
+      place-items: center !important;
+      border-radius: 50% !important;
+      background: #DDB76A !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+      background-size: 22px 22px !important;
+      color: #261B2D !important;
+      font-size: 0 !important;
+      font-weight: 600 !important;
+      line-height: 0 !important;
+    }
+    @media (max-width: 820px) {
+      body .product-spotlight__copy .bf-product-cta-stack > a.product-spotlight__cta.shv-cta-luxury--compact {
+        max-width: calc(100vw - 32px) !important;
+      }
+    }
+  </style>
   <script src="../shared/brand-intro.js"></script>
   <script src="script.js" defer></script>
   <script src="../shared/black-friday.js" defer></script>
@@ -107,7 +145,7 @@
             <p class="eyebrow">DAILY SLIM</p>
             <h3>Feel lighter in your clothes.</h3>
             <p>Less bloat. Fewer sugar cravings. Steadier energy for the day ahead.</p>
-            <a class="product-spotlight__cta" href="https://shevelia.co/products/daily-slim">Shop Daily Slim <span aria-hidden="true">↗</span></a>
+            <a class="product-spotlight__cta shv-cta-luxury shv-cta-luxury--compact" href="https://shevelia.co/products/daily-slim">Shop Daily Slim <span class="shv-cta-arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="product-spotlight__card reveal">
@@ -118,7 +156,7 @@
             <p class="eyebrow">MENOPAUSE BALANCE</p>
             <h3>Feel like yourself again.</h3>
             <p>Sleep more soundly. Think more clearly. Feel steadier through the day.</p>
-            <a class="product-spotlight__cta" href="https://shevelia.co/products/shevelia-menopause-balance">Shop Menopause Balance <span aria-hidden="true">↗</span></a>
+            <a class="product-spotlight__cta shv-cta-luxury shv-cta-luxury--compact" href="https://shevelia.co/products/shevelia-menopause-balance">Shop Menopause Balance <span class="shv-cta-arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>

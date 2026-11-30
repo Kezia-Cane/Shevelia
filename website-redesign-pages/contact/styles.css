@@ -116,6 +116,16 @@ h3 { font-size: clamp(24px, 2.4vw, 36px); line-height: 1.03; letter-spacing: -.0
 .product-spotlight__cta { width: fit-content; min-height: 48px; padding: 13px 20px; display: inline-flex; align-items: center; gap: 18px; border-radius: 999px; background: var(--honey); color: var(--midnight); font-size: 12px; font-weight: 700; transition: transform .2s ease, filter .2s ease; }
 .product-spotlight__cta:hover { transform: translateY(-2px); filter: brightness(1.04); }
 
+/* Give desktop CTA labels and their arrow medallions enough room inside each clipped card. */
+@media (min-width: 1051px) {
+  .product-spotlight__card {
+    grid-template-columns: minmax(0, 1.08fr) minmax(310px, .92fr);
+  }
+  .product-spotlight__copy {
+    padding-inline: clamp(18px, 1.6vw, 24px);
+  }
+}
+
 .contact-section { padding: clamp(58px, 5.5vw, 84px) max(24px, calc((100vw - 1400px) / 2)); display: grid; grid-template-columns: minmax(0,.7fr) minmax(560px,1.3fr); gap: clamp(60px, 9vw, 140px); background: var(--lilac); }
 .contact-intro { align-self: start; position: sticky; top: 120px; }
 .contact-intro h2 { max-width: 10ch; }

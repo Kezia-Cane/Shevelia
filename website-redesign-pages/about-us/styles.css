@@ -306,6 +306,18 @@ h3 { font-size:clamp(23px,2.2vw,32px); line-height:1.05; letter-spacing:-.025em;
 .chapter-statement blockquote{max-width:10ch;font-size:clamp(48px,5.5vw,78px)}
 .chapter-note{margin-top:20px;color:var(--honey);font-weight:700}
 
+@media (min-width: 821px) {
+  .chapter-statement {
+    min-height: clamp(400px, 33vw, 450px);
+  }
+  .chapter-statement::before {
+    background-size: 62% auto;
+    background-position: right top;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 27%, rgba(0,0,0,.28) 43%, #000 62%);
+    mask-image: linear-gradient(90deg, transparent 0%, transparent 27%, rgba(0,0,0,.28) 43%, #000 62%);
+  }
+}
+
 @media(max-width:520px){
   .hero{min-height:0;background:var(--midnight)}
   .hero-copy{padding:34px 16px 44px;color:white}
@@ -370,6 +382,21 @@ h3 { font-size:clamp(23px,2.2vw,32px); line-height:1.05; letter-spacing:-.025em;
   line-height:1.55;
 }
 .principle-card p{color:#5d5368}
+
+/* On desktop, keep principle-card content near the top instead of vertically centering it. */
+@media (min-width: 821px) {
+  .principle-card {
+    min-height: 260px;
+    padding: 22px;
+  }
+  .principle-card h3 {
+    margin: 0 0 12px;
+  }
+  .principle-card small {
+    margin-top: 20px;
+    padding-top: 11px;
+  }
+}
 
 @media(max-width:820px){
   .bf-product-cta-row{grid-template-columns:1fr;gap:16px}
