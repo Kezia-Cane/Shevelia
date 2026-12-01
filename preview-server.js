@@ -106,7 +106,11 @@ http.createServer((request, response) => {
     return;
   }
 
-  const relative = routes.get(cleanPath) || `.${pathname}`;
+  // Match the public /homepage and /shared asset paths used by the Vercel rewrites.
+  const assetAlias = /^\/(homepage|shared)(?:\/|$)/.test(pathname)
+    ? pathname.replace(/^\/(homepage|shared)/, "/website-redesign-pages/$1")
+    : pathname;
+  const relative = routes.get(cleanPath) || `.${assetAlias}`;
   const filename = path.resolve(root, relative);
   if (filename !== root && !filename.startsWith(root + path.sep)) {
     response.writeHead(403);
