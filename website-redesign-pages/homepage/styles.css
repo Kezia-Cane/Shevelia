@@ -2010,7 +2010,12 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
 }
 
 /* Final image sizing override: keep both supplied square compositions intact. */
-@media(min-width:821px){
+@media(min-width:1101px){
+  .manifesto{
+    grid-template-columns:minmax(0,1.35fr) minmax(230px,.7fr) 350px;
+    gap:clamp(24px,3vw,48px);
+    align-items:center;
+  }
   .manifesto-product,
   .daily-spotlight__product{
     width:min(100%,320px);
@@ -2174,9 +2179,10 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
 @media(min-width:821px){
   .manifesto-product,
   .daily-spotlight__product{
-    width:min(100%,320px);
-    height:auto;
-    aspect-ratio:1;
+    width:350px;
+    height:390px;
+    max-width:100%;
+    aspect-ratio:auto;
     object-fit:cover;
     object-position:center;
     border-radius:14px;
@@ -2195,7 +2201,7 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
   .daily-spotlight__product{
     width:100%;
     height:auto;
-    aspect-ratio:1;
+    aspect-ratio:35 / 39;
     max-width:none;
     object-fit:cover;
     object-position:center;
@@ -2324,3 +2330,48 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
   }
 }
 
+
+/* Temporary hero CTA review: three restrained treatments for Nick to compare. */
+.hero-product-actions.hero-cta-review{display:block;width:min(100%,650px);margin-top:22px}
+.hero-cta-review__options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hero-cta-review__option{min-width:0}
+.hero-cta-review__label{display:block;margin:0 0 8px;color:var(--lilac);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero-cta-review .hero-cta-review__button{position:relative;display:flex;width:100%;min-height:54px;padding:12px 16px;justify-content:space-between;gap:8px;border:1.5px solid transparent;border-radius:100px;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 8px 24px rgba(18,12,31,.12);transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease}
+.hero-cta-review__button .hero-cta-review__arrow{display:inline-flex;align-items:center;justify-content:center;min-width:20px;font-size:17px;line-height:1;transition:transform .22s ease}
+.hero-cta-review__button:hover .hero-cta-review__arrow{transform:translateX(3px)}
+.hero-cta-review .hero-cta-review__button:focus-visible,.hero-cta-review>.cover-link:focus-visible{outline:3px solid var(--honey);outline-offset:4px}
+.hero-cta-review .hero-cta-review__button--a{background:#ffedb5!important;color:var(--midnight)!important;border-color:var(--honey)!important}
+.hero-cta-review__button--a .hero-cta-review__arrow{color:#754c08}
+.hero-cta-review .hero-cta-review__button--a:hover{background:#ffdc78!important;border-color:#ffdc78!important;box-shadow:0 10px 28px rgba(245,201,90,.26)}
+.hero-cta-review .hero-cta-review__button--b{background:rgba(45,37,65,.82)!important;border:2px solid var(--honey)!important;color:#ffe598!important;box-shadow:inset 0 0 0 2px rgba(245,201,90,.16),0 8px 24px rgba(18,12,31,.18)}
+.hero-cta-review__button--b .hero-cta-review__arrow{width:29px;height:29px;min-width:29px;border-radius:50%;background:var(--honey);color:var(--midnight)}
+.hero-cta-review .hero-cta-review__button--b:hover{background:#433251!important;border-color:#ffe08b!important;color:#fff2c8!important;box-shadow:inset 0 0 0 2px rgba(245,201,90,.25),0 10px 28px rgba(18,12,31,.24)}
+.hero-cta-review .hero-cta-review__button--c{background:var(--honey)!important;border-color:var(--honey)!important;color:var(--midnight)!important;padding-right:7px}
+.hero-cta-review__button--c .hero-cta-review__arrow{width:38px;height:38px;flex:none;border-radius:50%;background:var(--cream);color:var(--midnight)}
+.hero-cta-review .hero-cta-review__button--c:hover{background:#ffdb77!important;border-color:#ffdb77!important;box-shadow:0 10px 28px rgba(245,201,90,.26)}
+.hero-cta-review>.cover-link{display:inline-block;width:fit-content;margin-top:19px;color:var(--cream);transition:color .2s ease,border-color .2s ease}
+.hero-cta-review>.cover-link:hover{color:var(--honey)}
+
+@media(min-width:821px) and (max-width:1100px){
+  .hero-product-actions.hero-cta-review{width:min(650px,60vw)}
+  .cover:has(.hero-cta-review){min-height:760px}
+}
+@media(max-width:820px){
+  .cover:has(.hero-cta-review){height:auto;min-height:max(850px,100svh);padding:180px 24px 100px}
+  .cover:has(.hero-cta-review) .cover-copy{position:relative;inset:auto;width:min(100%,650px);transform:none}
+  .hero-product-actions.hero-cta-review{width:100%;margin-top:22px}
+  .hero-cta-review__options{gap:10px}
+  .hero-cta-review>.cover-link{width:fit-content;margin-top:20px}
+}
+@media(max-width:600px){
+  .cover:has(.hero-cta-review){min-height:0;padding:155px 16px 90px}
+  .hero-cta-review__options{grid-template-columns:1fr;gap:12px}
+  .hero-cta-review__option{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:8px}
+  .hero-cta-review__label{margin:0}
+  .hero-cta-review .hero-cta-review__button{min-height:50px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-cta-review .hero-cta-review__button,.hero-cta-review__button .hero-cta-review__arrow,.hero-cta-review>.cover-link{transition:none}
+  .hero-cta-review .hero-cta-review__button:hover{transform:none}
+  .hero-cta-review__button:hover .hero-cta-review__arrow{transform:none}
+}
