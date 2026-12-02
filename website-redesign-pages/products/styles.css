@@ -103,3 +103,25 @@ body .bf-product-benefits--cta li svg{
   body .bf-product-benefits--cta li{font-size:12px}
   body .bf-product-benefits--cta li svg{width:17px;height:17px;flex-basis:17px}
 }
+
+/* Match the About hero's compact plum-and-champagne product action. */
+body .product-choice .product-copy a.shv-cta-option-b{
+  width:fit-content !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  min-height:52px !important;
+  padding:6px 7px 6px 17px !important;
+  gap:12px !important;
+  white-space:nowrap !important;
+}
+body .product-choice .product-copy a.shv-cta-option-b>span[aria-hidden="true"]{
+  width:36px !important;
+  height:36px !important;
+  flex:0 0 36px !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  background-size:21px 21px !important;
+  color:transparent !important;
+  font-size:0 !important;
+}

@@ -2333,7 +2333,7 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
 
 /* Temporary hero CTA review: three restrained treatments for Nick to compare. */
 .hero-product-actions.hero-cta-review{display:block;width:min(100%,650px);margin-top:22px}
-.hero-cta-review__options--selected{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hero-cta-review__options.hero-cta-review__options--selected{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .hero-cta-review__options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .hero-cta-review__option{min-width:0}
 .hero-cta-review__label{display:block;margin:0 0 8px;color:var(--lilac);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
@@ -2366,7 +2366,7 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
 }
 @media(max-width:600px){
   .cover:has(.hero-cta-review){min-height:0;padding:155px 16px 90px}
-  .hero-cta-review__options--selected{grid-template-columns:1fr;gap:10px}
+  .hero-cta-review__options.hero-cta-review__options--selected{grid-template-columns:1fr;gap:10px}
   .hero-cta-review__options{grid-template-columns:1fr;gap:12px}
   .hero-cta-review__option{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:8px}
   .hero-cta-review__label{margin:0}
@@ -2412,6 +2412,77 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
 }
 @media(prefers-reduced-motion:reduce){
   .hero-cta-review__button .hero-cta-review__arrow{transition:none}
+}
+
+/* Mobile hero and closing CTAs: keep the label and arrow together. */
+@media(max-width:600px){
+  .cover .hero-cta-review__options--selected{
+    justify-items:start;
+  }
+  body .cover .hero-cta-review__options--selected>a.shv-cta-option-b,
+  body .cover .hero-cta-review__options--selected>a.shv-cta-secondary-cream{
+    width:fit-content !important;
+    max-width:100%;
+    min-width:0;
+    min-height:52px;
+    padding:6px 7px 6px 17px;
+    justify-self:start;
+    justify-content:flex-start;
+    gap:12px;
+    white-space:nowrap;
+  }
+  body .cover .hero-cta-review__options--selected>a.shv-cta-option-b>span[aria-hidden="true"],
+  body .cover .hero-cta-review__options--selected>a.shv-cta-secondary-cream>span[aria-hidden="true"]{
+    width:36px;
+    height:36px;
+    flex:0 0 36px;
+  }
+  body .cover .hero-cta-review__options--selected>a.shv-cta-option-b>span[aria-hidden="true"]{
+    background-color:var(--shv-cta-champagne) !important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-position:center !important;
+    background-repeat:no-repeat !important;
+    background-size:21px 21px !important;
+    color:transparent !important;
+    font-size:0 !important;
+  }
+}
+@media(max-width:520px){
+  .finale{
+    height:clamp(405px,calc(100vw - 34px),435px);
+    min-height:405px;
+  }
+  .finale-copy{
+    top:clamp(62px,15vw,78px);
+  }
+  body .finale .finale-actions>a.shv-cta-luxury{
+    width:fit-content !important;
+    max-width:100% !important;
+    min-height:52px !important;
+    padding:6px 7px 6px 17px !important;
+    gap:12px !important;
+    border-color:var(--shv-cta-champagne) !important;
+    background:rgba(45,37,65,.94) !important;
+    color:#ffe598 !important;
+  }
+  body .finale .finale-actions>a.shv-cta-luxury>span[aria-hidden="true"]{
+    width:36px !important;
+    height:36px !important;
+    flex:0 0 36px !important;
+    background-size:21px 21px !important;
+  }
+  body .finale .finale-actions>a.shv-cta-luxury>span[aria-hidden="true"]{
+    background-color:var(--shv-cta-champagne) !important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-position:center !important;
+    background-repeat:no-repeat !important;
+    background-size:21px 21px !important;
+    color:transparent !important;
+    font-size:0 !important;
+  }
+}
+@media(max-width:380px){
+  .finale-copy{top:52px}
 }
 
 /* Compact the two mobile product introductions while keeping their images beside the copy. */
@@ -2503,4 +2574,86 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
     line-height:1.42;
   }
   .daily-spotlight__notes .text-link{font-size:10.5px;line-height:1.3}
+}
+
+/* Mobile footer uses the site's contour motif in its existing plum palette. */
+@media(max-width:700px){
+  html body .site-footer{
+    background-color:#2d2541 !important;
+    background-image:url("assets/footer-contours.svg"),linear-gradient(165deg,#2d2541 0%,#332943 58%,#261e36 100%) !important;
+    background-position:center top,center !important;
+    background-size:100% 100%,cover !important;
+    background-repeat:no-repeat,no-repeat !important;
+  }
+}
+
+/* Champagne ivory secondary actions for both formula cards. */
+body .product-path .product-path-cards a.shv-cta-luxury--auto-arrow{
+  background:#f5eee4 !important;
+  border-color:#d9bb79 !important;
+  color:#492847 !important;
+  box-shadow:0 6px 16px rgba(18,12,31,.13) !important;
+}
+body .product-path .product-path-cards a.shv-cta-luxury--auto-arrow::after{
+  background-color:#492847 !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23F5EEE4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+body .product-path .product-path-cards a.shv-cta-luxury--auto-arrow:hover,
+body .product-path .product-path-cards a.shv-cta-luxury--auto-arrow:focus-visible{
+  background:#fff8ee !important;
+  border-color:#f8d98c !important;
+  color:#492847 !important;
+  box-shadow:0 8px 19px rgba(18,12,31,.18) !important;
+}
+body .product-path .product-path-cards a.shv-cta-luxury--auto-arrow:hover::after,
+body .product-path .product-path-cards a.shv-cta-luxury--auto-arrow:focus-visible::after{
+  background-color:#492847 !important;
+}
+
+/* Match the finale's compact mobile action on desktop. */
+@media (min-width: 821px){
+  body .finale .finale-actions > a.shv-cta-luxury{
+    width:fit-content !important;
+    min-width:0 !important;
+    min-height:52px !important;
+    padding:6px 7px 6px 17px !important;
+    gap:12px !important;
+    border-color:#ddb76a !important;
+    background:rgba(45,37,65,.94) !important;
+    color:#ffe598 !important;
+    white-space:nowrap !important;
+  }
+  body .finale .finale-actions > a.shv-cta-luxury > span[aria-hidden="true"]{
+    width:36px !important;
+    height:36px !important;
+    flex:0 0 36px !important;
+    background-color:#ddb76a !important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-position:center !important;
+    background-repeat:no-repeat !important;
+    background-size:21px 21px !important;
+    color:transparent !important;
+    font-size:0 !important;
+  }
+  body .finale .finale-actions > a.shv-cta-luxury:hover,
+  body .finale .finale-actions > a.shv-cta-luxury:focus-visible{
+    background:#4f2850 !important;
+    border-color:#f8d98c !important;
+  }
+}
+
+/* Give the desktop hero primary action the same precise arrow as mobile. */
+@media(min-width:601px){
+  body .cover .hero-cta-review__options--selected>a.shv-cta-option-b>span[aria-hidden="true"]{
+    width:36px !important;
+    height:36px !important;
+    flex:0 0 36px !important;
+    background-color:#ddb76a !important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-position:center !important;
+    background-repeat:no-repeat !important;
+    background-size:21px 21px !important;
+    color:transparent !important;
+    font-size:0 !important;
+  }
 }
