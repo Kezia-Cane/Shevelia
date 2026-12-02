@@ -2333,6 +2333,7 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
 
 /* Temporary hero CTA review: three restrained treatments for Nick to compare. */
 .hero-product-actions.hero-cta-review{display:block;width:min(100%,650px);margin-top:22px}
+.hero-cta-review__options--selected{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .hero-cta-review__options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .hero-cta-review__option{min-width:0}
 .hero-cta-review__label{display:block;margin:0 0 8px;color:var(--lilac);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
@@ -2365,6 +2366,7 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
 }
 @media(max-width:600px){
   .cover:has(.hero-cta-review){min-height:0;padding:155px 16px 90px}
+  .hero-cta-review__options--selected{grid-template-columns:1fr;gap:10px}
   .hero-cta-review__options{grid-template-columns:1fr;gap:12px}
   .hero-cta-review__option{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:8px}
   .hero-cta-review__label{margin:0}
