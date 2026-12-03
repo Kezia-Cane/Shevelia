@@ -15,8 +15,18 @@ button,a{-webkit-tap-highlight-color:transparent}
 .skip-link:focus{transform:none}
 .announcement{height:34px;padding:0 24px;display:flex;justify-content:center;align-items:center;gap:28px;background:var(--midnight);color:var(--cream);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
 .announcement a{color:var(--honey);letter-spacing:.08em}
-.site-header{height:72px;padding:0 max(24px,calc((100vw - 1400px)/2));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:absolute;left:0;right:0;top:34px;z-index:50;border-bottom:1px solid rgba(255,255,255,.22);color:white;transition:background .25s,color .25s,box-shadow .25s,transform .25s}
-.site-header.is-scrolled{position:fixed;top:0;background:rgba(252,249,244,.94);color:var(--midnight);backdrop-filter:blur(16px);border-color:rgba(45,37,65,.12);box-shadow:0 8px 30px rgba(45,37,65,.06)}
+ .site-header{height:72px;padding:0 max(24px,calc((100vw - 1400px)/2));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:absolute;left:0;right:0;top:34px;z-index:50;border-bottom:1px solid rgba(255,255,255,.16);background:rgba(11,11,13,.96);color:white;backdrop-filter:blur(16px);transition:background .25s,color .25s,box-shadow .25s,transform .25s}
+.site-header.is-scrolled{position:fixed;top:0;background:rgba(11,11,13,.98);color:white;border-color:rgba(255,255,255,.12);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.site-header--overlay .brand-logo-light{display:none}
+.site-header--overlay .brand-logo-dark{display:block}
+.site-header--overlay.is-scrolled .brand-logo-light{display:block}
+.site-header--overlay.is-scrolled .brand-logo-dark{display:none}
+.site-header--overlay,
+.site-header--overlay.is-scrolled{background:rgba(252,249,244,.96);color:var(--midnight);border-bottom:1px solid rgba(45,37,65,.1);box-shadow:0 8px 30px rgba(45,37,65,.08)}
+.site-header--overlay .brand-logo-light,
+.site-header--overlay.is-scrolled .brand-logo-light{display:none}
+.site-header--overlay .brand-logo-dark,
+.site-header--overlay.is-scrolled .brand-logo-dark{display:block}
 .wordmark{width:max-content;color:inherit;font-family:'Inter Tight',Inter,sans-serif;font-size:24px;line-height:1;font-weight:600;letter-spacing:-.035em}
 .primary-nav{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:500}
 .primary-nav a{position:relative}
@@ -77,6 +87,7 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
 .discovery-head>p:last-child{max-width:39ch;margin:0;color:var(--soft)}
 .discovery-grid{width:min(100%,1500px);height:clamp(670px,74vw,910px);margin:auto;display:grid;grid-template-columns:1.22fr .78fr .68fr;grid-template-rows:1.08fr .72fr;gap:16px}
 .feature{min-width:0;position:relative;overflow:hidden;border-radius:var(--radius);transition:transform .3s}
+.feature-card-link{display:block;cursor:pointer}
 .feature:hover{transform:translateY(-4px)}
 .feature>img{position:absolute;inset:0;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
 .feature:hover>img{transform:scale(1.025)}
@@ -84,22 +95,22 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
 .feature i{position:absolute;right:22px;bottom:22px;width:38px;height:38px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;font-style:normal;transition:transform .25s,background .25s,color .25s}
 .feature:hover i{transform:rotate(45deg);background:var(--midnight);color:white}
 .feature-story{grid-row:1/3;color:white}
-.feature-story img{object-position:50% 28%}
+.feature-story img{object-position:54% 30%}
 .feature-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(27,19,40,.78),rgba(27,19,40,.03) 65%)}
 .feature-story .feature-kicker{position:absolute;left:24px;top:24px}
 .feature-story h3{position:absolute;left:24px;right:60px;bottom:78px;max-width:12ch;font-size:clamp(37px,4.4vw,68px)}
 .feature-formula{grid-column:2/4;padding:25px;background:var(--lilac)}
 .feature-formula>.feature-kicker,.feature-formula>h3,.feature-formula>p{position:relative;z-index:2}
-.feature-formula h3{max-width:8ch;margin:20px 0 11px;font-size:clamp(38px,4.6vw,68px)}
+.feature-formula h3{max-width:11ch;margin:20px 0 11px;font-size:clamp(38px,4.6vw,68px)}
 .feature-formula>p{max-width:46%;margin:0;color:var(--soft)}
-.feature-benefits{position:relative;z-index:2;max-width:46%;margin:14px 0 0;padding:0;display:grid;gap:4px;list-style:none;color:var(--soft);font-size:11px}
+.feature-benefits{position:relative;z-index:2;max-width:46%;margin:12px 0 0;padding:0;display:grid;gap:3px;list-style:none;color:var(--soft);font-size:11px}
 .feature-benefits li::before{content:'✓';margin-right:7px;color:var(--lavender);font-weight:700}
 .feature-action{position:absolute;left:25px;bottom:22px;z-index:3;padding:8px 0;border:0;border-bottom:1px solid currentColor;background:transparent;color:var(--midnight);font-size:11px;font-weight:700;cursor:pointer}
 .feature-formula .feature-action{position:relative;left:auto;bottom:auto;display:inline-flex;margin-top:14px;align-items:center;gap:8px}
 .feature-action-light{color:white}
 .formula-object{position:absolute;right:0;bottom:0;width:48%;height:100%;overflow:hidden;border-left:1px solid rgba(45,37,65,.1)}
-.formula-object::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--lilac),transparent 42%)}
-.formula-object img{height:100%;object-fit:cover;object-position:26% 50%}
+.formula-object::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--lilac) 0%,rgba(223,212,236,.92) 12%,rgba(223,212,236,.42) 34%,transparent 58%)}
+.formula-object img{height:100%;object-fit:cover;object-position:58% 38%}
 .feature-night{grid-column:2;color:white}
 .feature-night img{object-position:50% 25%}
 .feature-night::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,21,35,.72),transparent 70%)}
@@ -108,8 +119,12 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
 .feature-night i{z-index:2;width:34px;height:34px;right:17px;bottom:17px}
 .feature-question{grid-column:3;padding:22px;isolation:isolate;background:linear-gradient(145deg,#9b8bc8 0%,#69558e 45%,#2d2541 100%);color:var(--cream);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
 .feature-question::before{content:'';position:absolute;z-index:-1;width:190px;height:190px;right:-72px;top:-76px;border:1px solid rgba(255,255,255,.2);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.04)}
-.feature-question h3{margin:32px 0 10px;font-size:clamp(28px,2.65vw,40px);line-height:.98}
+.feature-question h3{margin:16px 0 8px;font-size:clamp(25px,2vw,32px);line-height:.98}
 .feature-question p{max-width:27ch;margin:0;color:rgba(252,249,244,.78);font-size:13px;line-height:1.5}
+.feature-compare{margin-top:8px;display:grid;gap:6px;position:relative;z-index:1}
+.feature-compare>span{padding-top:5px;display:grid;gap:1px;border-top:1px solid rgba(252,249,244,.25)}
+.feature-compare b{font-family:'Inter Tight';font-size:13px;line-height:1.1}
+.feature-compare small{color:rgba(252,249,244,.76);font-size:8.5px;line-height:1.3}
 .feature-question .feature-line{border-color:rgba(252,249,244,.34);color:var(--cream)}
 .feature-question .feature-line:hover{color:white;border-color:rgba(255,255,255,.75)}
 .feature-line{position:absolute;left:22px;right:22px;bottom:20px;width:calc(100% - 44px);padding:12px 0 0;display:flex;justify-content:space-between;border:0;border-top:1px solid rgba(45,37,65,.25);background:transparent;color:inherit;font-size:11px;font-weight:600;cursor:pointer}
@@ -239,12 +254,122 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
 .ingredient-dialog__grid ul{margin:0 0 28px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none}
 .ingredient-dialog__grid li{min-height:66px;padding:8px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:600}
 .ingredient-dialog__grid li img{width:48px;height:48px;flex:0 0 48px;border-radius:6px;object-fit:cover}
+.ingredient-facts-image{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;object-position:top center;margin:0 0 28px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+@media(max-width:520px){
+  .ingredient-dialog{width:calc(100vw - 16px);max-height:calc(100svh - 16px);border-radius:12px}
+  .ingredient-dialog__grid{grid-template-columns:1fr;gap:34px;padding:24px 18px 34px}
+  .ingredient-dialog__grid h3{margin:9px 0 16px;font-size:clamp(25px,8vw,34px);line-height:1.02}
+  .ingredient-facts-image{width:100%;max-width:none;max-height:none;height:auto;margin-bottom:20px}
+  .ingredient-dialog__grid .button{width:100%;justify-content:center}
+}
+
+/* Refine the comparison card, product-benefit cards, and the editorial transition. */
+.feature-question h3{
+  width:100%;
+  margin-inline:auto;
+  text-align:center;
+}
+
+.manifesto{
+  position:relative;
+  z-index:1;
+  padding-bottom:clamp(42px,4.5vw,66px);
+}
+.discovery{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding-top:clamp(42px,4.5vw,66px);
+  background:linear-gradient(180deg,var(--paper) 0,#faf7f2 90px,var(--cream) 230px);
+}
+.discovery::before{
+  content:'';
+  position:absolute;
+  z-index:-1;
+  width:290px;
+  height:290px;
+  left:-155px;
+  top:-145px;
+  border:44px solid rgba(139,122,184,.075);
+  border-radius:50%;
+  box-shadow:0 0 0 38px rgba(139,122,184,.025);
+  pointer-events:none;
+}
+
+.principle-list li{
+  display:flex;
+  align-items:stretch;
+}
+.principle-list li>div{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.principle-list p{
+  display:grid;
+  gap:10px;
+}
+.principle-list p span{
+  min-height:48px;
+  padding:11px 13px 11px 37px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;
+  background:rgba(255,255,255,.055);
+  color:rgba(252,249,244,.86);
+  font-size:13px;
+  font-weight:600;
+  line-height:1.32;
+}
+.principle-list p span::before{
+  content:'✦';
+  position:absolute;
+  left:14px;
+  color:var(--honey);
+  font-size:11px;
+}
+
+@media(min-width:821px){
+  .philosophy-spread{
+    grid-template-columns:minmax(240px,.52fr) minmax(0,1.48fr);
+    gap:clamp(26px,3.5vw,52px);
+  }
+  .philosophy-image{aspect-ratio:1.16}
+  .principle-list li{padding:clamp(22px,2.5vw,32px)}
+  .principle-list h3{font-size:clamp(33px,3.3vw,48px)}
+}
+
+@media(max-width:820px){
+  .manifesto{padding-bottom:42px}
+  .discovery{padding-top:42px}
+  .principle-list p span{min-height:44px}
+}
+
+@media(max-width:520px){
+  .feature-question h3{max-width:12ch}
+  .discovery::before{width:220px;height:220px;left:-132px;top:-112px;border-width:34px}
+  .principle-list p{gap:8px}
+  .principle-list p span{min-height:42px;padding:10px 11px 10px 34px;font-size:12px}
+  .principle-list p span::before{left:12px}
+}
+
+@media(max-width:900px){
+  .ingredient-dialog__grid{grid-template-columns:1fr;gap:24px;padding:20px 16px 28px}
+  .ingredient-dialog__grid article>span,
+  .ingredient-dialog__grid h3,
+  .ingredient-dialog__grid .button{display:none}
+  .ingredient-facts-image{width:100%;max-width:none;height:auto;max-height:none;margin:0;border:0;border-radius:6px}
+}
 
 /* Product links are intentionally pending. */
 [data-link-pending]{position:relative}
 [data-link-pending]::after{content:'';position:absolute;inset:-4px;border-radius:inherit}
 
-/* Homepage-specific Black Friday product choices. */
+/* Homepage-specific End-of-Year Sale product choices. */
 .bf-modal__actions{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
 .bf-modal__actions .bf-modal__cta{margin-top:0;border:0;cursor:pointer}
 .bf-modal__actions .bf-modal__cta:last-child{border:1px solid #2d2541;background:transparent;color:#2d2541}
@@ -278,7 +403,7 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
 
 @media(max-width:520px){.formula-object{right:0;bottom:0;width:54%;height:100%}.formula-object img{object-position:20% 50%}.feature-formula>p{max-width:21ch}}
 
-@media(max-width:820px){.site-header:has(.menu-toggle[aria-expanded=true]){background:var(--cream);color:var(--midnight);border-color:var(--line)}}
+@media(max-width:820px){.site-header:has(.menu-toggle[aria-expanded=true]){background:#0b0b0d;color:white;border-color:rgba(255,255,255,.12)}}
 @media(max-width:820px){.cover-image{object-position:82% 0%}}
 
 /* Keep portrait focal points inside responsive crops. */
@@ -301,8 +426,2275 @@ h3{font-size:clamp(24px,2.4vw,36px);line-height:1.03;letter-spacing:-.03em}
   .finale-copy h2{font-size:clamp(48px,13vw,60px)}
 }
 
+
 @media(min-width:821px){
-  .finale-copy{top:auto;bottom:clamp(76px,9vh,104px);max-width:min(760px,52vw);padding-bottom:0;transform:none}
+  .finale{min-height:740px}
+  .finale-copy{top:auto;bottom:clamp(112px,12vh,144px);max-width:min(760px,52vw);padding-bottom:0;transform:none}
   .finale-copy h2{font-size:clamp(64px,7vw,108px)}
   .finale-copy .button{margin-bottom:0}
+}
+
+/* Mobile carousel controls are intentionally absent from the desktop layout. */
+.mobile-carousel-controls{display:none}
+
+@media(max-width:820px){
+  /* Cover the browser-edge seam above the announcement without moving the page. */
+  .announcement{position:relative;z-index:60;box-shadow:0 -6px 0 var(--midnight)}
+
+  /* Mobile header order: menu left, centered wordmark, cart right. */
+  .menu-toggle{grid-column:1;grid-row:1;justify-self:start}
+  .wordmark{grid-column:2;grid-row:1;justify-self:center}
+  .utility-nav{grid-column:3;grid-row:1;justify-self:end}
+  .primary-nav{grid-column:1/-1}
+
+  .visual-rail,.film-grid{scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth}
+  .visual-rail::-webkit-scrollbar,.film-grid::-webkit-scrollbar{display:none}
+  .visual-card,.visual-card-a,.visual-card-c,.visual-card-d,.film,.film-secondary,.film-tertiary{scroll-snap-stop:always}
+  .mobile-carousel-controls{width:min(260px,calc(100% - 32px));margin:18px auto 0;display:grid;grid-template-columns:42px 1fr 42px;align-items:center;gap:14px}
+  .carousel-arrow{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(45,37,65,.22);border-radius:50%;background:rgba(252,249,244,.92);color:var(--midnight);font-size:18px;cursor:pointer;box-shadow:0 8px 24px rgba(45,37,65,.08)}
+  .carousel-arrow:disabled{opacity:.34;cursor:default}
+  .carousel-dots{display:flex;justify-content:center;align-items:center;gap:9px}
+  .carousel-dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgba(45,37,65,.24);cursor:pointer;transition:width .22s,background .22s}
+  .carousel-dots button[aria-current=true]{width:24px;background:var(--lavender)}
+}
+
+@media(max-width:520px){
+  /* Keep the Menopause Balance story readable by separating copy and imagery. */
+  .discovery-grid{grid-template-rows:540px 690px 370px 330px}
+  .feature-formula{display:flex;flex-direction:column;padding:24px;background:linear-gradient(155deg,#eee8f5 0%,#dfd4ec 100%)}
+  .feature-formula h3{max-width:10ch;margin:16px 0 10px;font-size:38px;line-height:.92}
+  .feature-formula>p{max-width:none;margin:0;font-size:14px;line-height:1.48}
+  .feature-benefits{max-width:none;margin-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:7px 13px;font-size:10px;line-height:1.35}
+  .feature-formula .feature-action{position:relative;z-index:3;margin-top:14px;font-size:10px}
+  .feature-formula .formula-object{position:relative;inset:auto;width:calc(100% + 48px);height:280px;flex:0 0 280px;margin:18px -24px -24px;border-left:0;border-top:1px solid rgba(45,37,65,.12)}
+  .feature-formula .formula-object::after{background:linear-gradient(180deg,rgba(224,214,236,.68),transparent 34%)}
+  .feature-formula .formula-object img{object-position:56% 28%}
+
+  /* A lighter editorial selection area replaces the heavy solid-purple block. */
+  .product-path{position:relative;overflow:hidden;padding:66px 16px;background:linear-gradient(155deg,#f8f4fb 0%,#e7def1 52%,#fdf9f4 100%);color:var(--midnight)}
+  .product-path::before{content:'';position:absolute;width:290px;height:290px;right:-150px;top:-125px;border:42px solid rgba(139,122,184,.12);border-radius:50%;pointer-events:none}
+  .product-path::after{content:'';position:absolute;width:170px;height:170px;left:-110px;bottom:12%;background:radial-gradient(circle,rgba(245,201,90,.15),transparent 68%);pointer-events:none}
+  .product-path-copy,.product-path-cards{position:relative;z-index:1;min-width:0;width:100%}
+  .product-path-copy .eyebrow{color:#6c5795}
+  .product-path-copy h2{max-width:9ch;color:var(--midnight);font-size:44px}
+  .product-path-copy>p:last-child{width:100%;max-width:none;margin-top:18px;color:var(--soft);font-size:15px;line-height:1.55}
+  .product-path-copy>p:last-child::after{content:none}
+  .product-path-cards article{background:linear-gradient(150deg,#403653,#2d2541);border-color:rgba(45,37,65,.1);box-shadow:0 20px 46px rgba(45,37,65,.14)}
+  .product-path-cards article:nth-child(2){background:linear-gradient(150deg,#725f98,#4e416d)}
+
+  /* Create a more deliberate, polished transition between ingredients and films. */
+  .philosophy{background:linear-gradient(160deg,#2d2541 0%,#392e50 64%,#574573 100%)}
+  .films{position:relative;background:linear-gradient(160deg,#faf7fc 0%,#e6ddef 48%,#d7cae5 100%);border-top:1px solid rgba(255,255,255,.55)}
+  .films::before{content:'';position:absolute;right:-92px;top:20px;width:210px;height:210px;border:32px solid rgba(139,122,184,.12);border-radius:50%;pointer-events:none}
+  .films-head{position:relative;z-index:1;padding:24px;border:1px solid rgba(45,37,65,.08);border-radius:16px;background:rgba(255,255,255,.48);box-shadow:0 18px 46px rgba(45,37,65,.08)}
+  .films-head h2{font-size:47px}
+  .films-head>p{max-width:30ch;margin-top:4px}
+  .film-grid,.film-actions,.films .mobile-carousel-controls{position:relative;z-index:1}
+}
+
+@media(max-width:520px){.discovery-grid{grid-template-rows:540px auto minmax(370px,auto) auto}}
+@media(min-width:521px) and (max-width:820px){.discovery-grid{grid-template-rows:620px 470px minmax(370px,auto)}}
+@media(max-width:820px){.films{overflow:hidden}}
+
+/* Keep the two hero product choices visually connected on desktop. */
+@media(min-width:821px){
+  .hero-product-actions.bf-product-cta-row{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,2vw,32px);row-gap:16px;justify-content:start}
+  .hero-product-actions .bf-product-cta-stack{width:100%}
+  .hero-product-actions .cover-link{grid-column:1/-1}
+}
+
+.hero-product-actions .bf-product-benefits--cta ul{gap:7px}
+.hero-product-actions .bf-product-benefits--cta li{font-size:12px;line-height:1.4}
+
+/* Keep all four product benefits readable beneath each mobile hero CTA. */
+@media(max-width:520px){
+  .hero-product-actions .bf-product-benefits--cta ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:4px}
+  .hero-product-actions .bf-product-benefits--cta li{gap:5px;font-size:10.5px;line-height:1.35}
+  .hero-product-actions .bf-product-benefits--cta li svg{width:13px;height:13px;flex-basis:13px}
+}
+
+/* Keep injected benefit hooks readable on the homepage's light sections. */
+.films .bf-product-benefits--cta li,
+.ingredient-dialog .bf-product-benefits--cta li{color:var(--midnight)}
+.films .bf-product-benefits--cta li svg,
+.ingredient-dialog .bf-product-benefits--cta li svg{stroke:var(--lavender)}
+
+/* Use the full discovery-card height without crowding the imagery. */
+@media(min-width:821px){
+  .feature-formula{padding:clamp(30px,3.2vw,46px);display:flex;flex-direction:column;align-items:flex-start}
+  .feature-formula h3{max-width:10ch;margin:18px 0 14px;font-size:clamp(46px,4.9vw,72px);line-height:.93}
+  .feature-formula>p{max-width:44%;font-size:clamp(15px,1.25vw,18px);line-height:1.5}
+  .feature-formula .feature-benefits{max-width:45%;margin-top:18px;gap:7px;font-size:12px;line-height:1.4}
+  .feature-formula .feature-action{margin-top:auto;margin-bottom:2px;font-size:12px}
+}
+
+/* Let the comparison card flow naturally so its CTA never overlaps its copy. */
+.feature-question{display:flex;flex-direction:column}
+.feature-question h3{margin:14px 0 10px}
+.feature-compare{margin-top:0;gap:8px}
+.feature-compare>span{padding-top:7px;gap:3px}
+.feature-compare b{font-size:14px}
+.feature-compare small{font-size:9.5px;line-height:1.35}
+.feature-question .feature-line{position:relative;left:auto;right:auto;bottom:auto;width:100%;margin-top:auto;padding-top:11px}
+
+/* Compact the product chooser and center each CTA above a horizontal benefit row. */
+.product-path{padding-block:clamp(48px,5vw,72px);gap:clamp(32px,5vw,66px)}
+.product-path-cards article{padding:clamp(26px,2.8vw,38px) clamp(20px,2.4vw,32px);align-items:center;text-align:center}
+.product-path-cards h3{max-width:15ch;margin:14px auto 20px;font-size:clamp(28px,2.5vw,40px);line-height:.98}
+.product-path-cards .bf-product-cta-stack{width:100%;align-items:center;gap:15px}
+.product-path-cards .bf-product-cta-stack>.button{margin-top:0;align-self:center}
+.product-path-cards .bf-product-benefits--cta ul{width:100%;margin:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.product-path-cards .bf-product-benefits--cta li{justify-content:center;gap:5px;text-align:left;font-size:9.5px;line-height:1.3}
+.product-path-cards .bf-product-benefits--cta li svg{width:14px;height:14px;flex-basis:14px}
+
+@media(max-width:520px){
+  .feature-question{min-height:360px;padding:24px}
+  .feature-question h3{margin:18px 0 14px;font-size:32px;line-height:.98}
+  .feature-compare{gap:10px}
+  .feature-compare b{font-size:15px}
+  .feature-compare small{font-size:11px;line-height:1.4}
+  .feature-question .feature-line{left:auto;right:auto;bottom:auto;width:100%;margin-top:18px}
+  .product-path{padding:48px 16px}
+  .product-path-cards{gap:14px}
+  .product-path-cards article{padding:26px 18px}
+  .product-path-cards h3{margin-bottom:18px;font-size:31px}
+  .product-path-cards .bf-product-benefits--cta ul{gap:7px}
+  .product-path-cards .bf-product-benefits--cta li{font-size:9px;line-height:1.25}
+}
+
+/* Give the comparison card enough width to match the balanced reference layout. */
+@media(min-width:821px){
+  .discovery-grid{grid-template-columns:1.16fr .72fr .84fr}
+  .feature-question{padding:24px}
+  .feature-question h3{max-width:11ch;font-size:clamp(27px,2.35vw,34px)}
+  .feature-compare small{font-size:10.5px}
+}
+
+/* Make the lifestyle product links read as clear, tappable actions. */
+.inline-product-actions{gap:10px}
+.inline-product-actions a,
+.inline-product-actions button{min-height:42px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--midnight);border-radius:999px;background:var(--midnight);color:white;font-size:11px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.inline-product-actions a:nth-child(2),
+.inline-product-actions button:nth-child(2){background:transparent;color:var(--midnight)}
+.inline-product-actions a:hover,
+.inline-product-actions button:hover{transform:translateY(-2px);background:var(--lavender);border-color:var(--lavender);color:white}
+
+/* Remove the obsolete number column and use the philosophy space efficiently. */
+.philosophy{padding-block:clamp(52px,5vw,76px)}
+.philosophy-spread{margin-top:clamp(30px,3.5vw,48px);grid-template-columns:minmax(260px,.62fr) minmax(0,1.38fr);gap:clamp(30px,5vw,72px);align-items:stretch}
+.philosophy-image{aspect-ratio:1.08}
+.principle-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:0}
+.principle-list li{min-width:0;min-height:220px;padding:clamp(26px,3vw,38px);display:flex;align-items:center;border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);background:rgba(255,255,255,.055)}
+.principle-list h3{font-size:clamp(30px,3.2vw,46px);line-height:.98}
+.principle-list p{max-width:none;margin-top:14px;font-size:15px;line-height:1.55}
+.philosophy-link{position:static;display:inline-block;margin-top:22px}
+
+/* Increase the closing benefit-list legibility without adding page height. */
+.finale-actions .bf-product-benefits--cta ul{gap:7px}
+.finale-actions .bf-product-benefits--cta li{font-size:11.5px;line-height:1.35}
+.finale-actions .bf-product-benefits--cta li svg{width:15px;height:15px;flex-basis:15px}
+
+@media(max-width:820px){
+  .philosophy-spread{grid-template-columns:1fr;gap:24px}
+  .principle-list{grid-template-columns:1fr 1fr;gap:16px}
+  .principle-list li{min-height:200px}
+  .philosophy-image{max-width:none;aspect-ratio:1.25}
+}
+
+@media(max-width:520px){
+  .inline-product-actions{display:grid;grid-template-columns:1fr;gap:9px}
+  .inline-product-actions a,.inline-product-actions button{width:100%}
+  .philosophy{padding:48px 16px}
+  .philosophy-lead h2{font-size:43px}
+  .philosophy-spread{margin-top:26px;gap:18px}
+  .principle-list{grid-template-columns:1fr;gap:10px}
+  .principle-list li{min-height:170px;padding:19px}
+  .principle-list h3{font-size:34px}
+  .principle-list p{margin-top:10px;font-size:14px}
+  .philosophy-link{margin-top:18px}
+  .finale-actions .bf-product-benefits--cta ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .finale-actions .bf-product-benefits--cta li{gap:4px;font-size:9.5px;line-height:1.3}
+  .finale-actions .bf-product-benefits--cta li svg{width:13px;height:13px;flex-basis:13px}
+}
+
+/* Final spacing pass: keep the benefit cards compact and visually complete. */
+.feature-question h3{width:100%;text-align:center}
+.principle-list li>div{width:100%;display:flex;flex-direction:column;justify-content:center}
+.principle-list p{display:grid;gap:10px}
+
+@media(min-width:821px){
+  .philosophy-spread{grid-template-columns:minmax(230px,.5fr) minmax(0,1.5fr);gap:clamp(24px,3vw,46px)}
+  .philosophy-image{aspect-ratio:1.2}
+  .principle-list li{padding:clamp(20px,2.2vw,30px)}
+  .principle-list h3{font-size:clamp(33px,3.25vw,47px)}
+}
+
+@media(max-width:820px){
+  .manifesto{padding-bottom:38px}
+  .discovery{padding-top:38px}
+}
+
+@media(max-width:520px){
+  .discovery{padding-top:38px}
+  .principle-list p{gap:8px}
+}
+
+/* Center every element in the comparison card and prevent desktop clipping. */
+.feature-question{
+  align-items:center;
+  text-align:center;
+}
+.feature-question>.feature-kicker{
+  width:100%;
+  text-align:center;
+}
+.feature-question h3{
+  width:min(100%,11ch);
+  margin:12px auto 9px;
+  text-align:center;
+}
+.feature-question .feature-compare,
+.feature-question .feature-line{width:100%}
+.feature-question .feature-compare>span{justify-items:center}
+
+@media(min-width:821px){
+  .feature-question{padding:20px 22px}
+  .feature-question h3{font-size:clamp(26px,2.15vw,31px);line-height:.96}
+  .feature-question .feature-compare{gap:5px}
+  .feature-question .feature-compare>span{padding-top:6px}
+  .feature-question .feature-line{margin-top:10px;padding-top:10px}
+}
+
+@media(max-width:520px){
+  .feature-question{min-height:0;padding:24px}
+  .feature-question h3{width:min(100%,10ch);margin:18px auto 14px;font-size:32px}
+
+  /* Keep the portrait and the sales message as two clear visual zones. */
+  .finale{
+    height:auto;
+    min-height:0;
+    display:grid;
+    grid-template-rows:330px auto;
+    background:var(--midnight);
+  }
+  .finale>img{
+    position:relative;
+    inset:auto;
+    grid-row:1;
+    width:100%;
+    height:330px;
+    object-position:62% 36%;
+  }
+  .finale-shade{
+    grid-row:1;
+    background:linear-gradient(0deg,var(--midnight) 0%,rgba(45,37,65,.08) 44%,transparent 75%);
+  }
+  .finale-copy{
+    position:relative;
+    inset:auto;
+    grid-row:2;
+    width:100%;
+    max-width:none;
+    padding:24px 16px 42px;
+    transform:none;
+    background:linear-gradient(180deg,var(--midnight),#241b36);
+  }
+  .finale-copy h2{
+    max-width:9ch;
+    font-size:clamp(44px,12vw,54px);
+    line-height:.94;
+  }
+  .finale-copy>p:not(.eyebrow){max-width:34ch;margin:16px 0 22px;font-size:15px;line-height:1.5}
+}
+
+/* Mobile finale: retain the portrait as a full background while protecting her face. */
+@media(max-width:520px){
+  .finale{
+    height:780px;
+    min-height:780px;
+    display:block;
+    position:relative;
+    overflow:hidden;
+    background:var(--midnight);
+  }
+  .finale>img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:60% 50%;
+  }
+  .finale-shade{
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(90deg,rgba(26,19,41,.96) 0%,rgba(26,19,41,.86) 46%,rgba(26,19,41,.38) 72%,rgba(26,19,41,.08) 100%),
+      linear-gradient(0deg,rgba(26,19,41,.78) 0%,transparent 48%);
+  }
+  .finale-copy{
+    position:absolute;
+    left:16px;
+    right:auto;
+    top:50%;
+    bottom:auto;
+    width:min(78vw,310px);
+    max-width:310px;
+    padding:0;
+    transform:translateY(-50%);
+    background:transparent;
+  }
+  .finale-copy h2{
+    max-width:7.5ch;
+    font-size:clamp(42px,11.4vw,50px);
+    line-height:.93;
+  }
+  .finale-copy>p:not(.eyebrow){max-width:29ch;margin:16px 0 20px;font-size:14px;line-height:1.48}
+  .finale-actions{display:grid;grid-template-columns:1fr;gap:10px}
+  .finale-actions .button{width:100%;min-height:48px;padding-inline:14px}
+}
+
+/* Final mobile portrait alignment: full face at right, complete copy at left. */
+@media(max-width:520px){
+  .finale{height:780px;min-height:780px}
+  .finale>img{object-position:70% 50%}
+  .finale-shade{
+    background:
+      linear-gradient(90deg,rgba(26,19,41,.97) 0%,rgba(26,19,41,.9) 42%,rgba(26,19,41,.46) 68%,rgba(26,19,41,.08) 100%),
+      linear-gradient(0deg,rgba(26,19,41,.82) 0%,transparent 54%);
+  }
+  .finale-copy{
+    left:16px;
+    right:16px;
+    top:48px;
+    bottom:auto;
+    width:auto;
+    max-width:none;
+    transform:none;
+  }
+  .finale-copy .eyebrow,
+  .finale-copy h2,
+  .finale-copy>p:not(.eyebrow){width:56%;max-width:230px}
+  .finale-copy h2{font-size:clamp(38px,10vw,44px);line-height:.94}
+  .finale-copy>p:not(.eyebrow){margin:14px 0 0;font-size:13px;line-height:1.45}
+  .finale-actions{width:100%;margin-top:22px}
+}
+
+/* End the mobile closing hero just after its final benefit row. */
+@media(max-width:520px){
+  .finale{
+    height:clamp(620px,160vw,680px);
+    min-height:620px;
+  }
+}
+
+/* Remove the unused mobile space below the hero's final link. */
+@media(max-width:520px){
+  .cover{height:820px}
+  .cover-copy{bottom:20px}
+}
+
+/* Mobile Menopause Balance card: blend copy into an unobstructed portrait. */
+@media(max-width:520px){
+  .feature-formula{
+    overflow:hidden;
+    padding:24px 24px 0;
+    background:linear-gradient(160deg,#f0eaf6 0%,#e2d7ed 72%,#d8cce6 100%);
+  }
+  .feature-formula h3{max-width:9ch;margin-bottom:10px}
+  .feature-formula>p{max-width:31ch}
+  .feature-formula .feature-benefits{grid-template-columns:1fr 1fr;margin-top:14px}
+  .feature-formula .feature-action{
+    align-self:flex-start;
+    margin:14px 0 0;
+    padding-bottom:7px;
+  }
+  .feature-formula .formula-object{
+    position:relative;
+    inset:auto;
+    z-index:1;
+    width:calc(100% + 48px);
+    height:340px;
+    flex:0 0 340px;
+    margin:-4px -24px 0;
+    border:0;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 20%,#000 100%);
+    mask-image:linear-gradient(to bottom,transparent 0%,#000 20%,#000 100%);
+  }
+  .feature-formula .formula-object::after{
+    background:linear-gradient(180deg,rgba(224,214,236,.42) 0%,transparent 30%);
+  }
+  .feature-formula .formula-object img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:62% 24%;
+  }
+}
+
+/* Unified mobile Menopause Balance image card. */
+@media(max-width:520px){
+  .feature-formula{
+    min-height:480px;
+    padding:26px 24px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    isolation:isolate;
+    background:var(--midnight);
+    color:white;
+  }
+  .feature-formula>.feature-kicker,
+  .feature-formula>h3,
+  .feature-formula>p,
+  .feature-formula>.feature-benefits,
+  .feature-formula>.feature-action{position:relative;z-index:2}
+  .feature-formula>.feature-kicker{color:rgba(255,255,255,.88)}
+  .feature-formula h3{
+    max-width:7ch;
+    margin:18px 0 12px;
+    color:white;
+    font-size:42px;
+    line-height:.93;
+  }
+  .feature-formula>p{
+    width:58%;
+    max-width:220px;
+    margin:0;
+    color:rgba(255,255,255,.84);
+    font-size:14px;
+    line-height:1.48;
+  }
+  .feature-formula .feature-benefits{
+    width:58%;
+    max-width:220px;
+    margin-top:16px;
+    grid-template-columns:1fr;
+    gap:8px;
+    color:rgba(255,255,255,.88);
+    font-size:10px;
+  }
+  .feature-formula .feature-benefits li::before{color:var(--honey)}
+  .feature-formula .feature-action{
+    margin-top:18px;
+    padding-bottom:7px;
+    color:white;
+    border-color:rgba(255,255,255,.72);
+  }
+  .feature-formula .formula-object{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    width:100%;
+    height:100%;
+    margin:0;
+    border:0;
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+  .feature-formula .formula-object::after{
+    background:
+      linear-gradient(90deg,rgba(30,22,44,.96) 0%,rgba(38,29,54,.86) 43%,rgba(38,29,54,.42) 64%,rgba(38,29,54,.06) 100%),
+      linear-gradient(0deg,rgba(30,22,44,.45) 0%,transparent 46%);
+  }
+  .feature-formula .formula-object img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:68% 50%;
+  }
+}
+
+/* Desktop comparison card: a complete, space-filling decision panel. */
+@media(min-width:821px){
+  .feature-question{
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  .feature-question>.feature-kicker{
+    font-size:9px;
+    line-height:1.45;
+  }
+  .feature-question h3{
+    width:min(100%,10ch);
+    margin:8px auto;
+    font-size:clamp(26px,2.15vw,31px);
+    line-height:.94;
+  }
+  .feature-question .feature-compare{
+    width:100%;
+    margin:0;
+    display:grid;
+    gap:8px;
+  }
+  .feature-question .feature-compare>span{
+    min-height:44px;
+    padding:6px 10px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:10px;
+    background:rgba(255,255,255,.08);
+  }
+  .feature-question .feature-compare b{font-size:14px}
+  .feature-question .feature-compare small{
+    max-width:26ch;
+    color:rgba(255,255,255,.82);
+    font-size:10.5px;
+    line-height:1.28;
+  }
+  .feature-question .feature-line{
+    min-height:34px;
+    margin-top:auto;
+    padding:0 13px;
+    display:flex;
+    align-items:center;
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:999px;
+    background:var(--cream);
+    color:var(--midnight);
+    font-size:11px;
+    font-weight:750;
+  }
+  .feature-question .feature-line b{
+    width:22px;
+    height:22px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:var(--midnight);
+    color:white;
+  }
+  .feature-question:hover .feature-line{
+    background:white;
+    border-color:white;
+  }
+}
+
+/* Give the desktop comparison panel enough height at compact laptop widths. */
+@media(min-width:821px) and (max-width:1100px){
+  .discovery-grid{
+    height:820px;
+    grid-template-rows:1fr .88fr;
+  }
+}
+
+/* Comparison CTA: match the restrained white text-link used on image cards. */
+@media(min-width:821px){
+  .feature-question .feature-line{
+    width:fit-content;
+    min-height:0;
+    margin:18px auto 0;
+    padding:0 0 7px;
+    align-self:center;
+    display:inline-flex;
+    justify-content:center;
+    text-align:center;
+    gap:4px;
+    border:0;
+    border-bottom:1px solid rgba(255,255,255,.9);
+    border-radius:0;
+    background:transparent;
+    color:white;
+    font-size:11px;
+    font-weight:750;
+  }
+  .feature-question .feature-line b{
+    width:auto;
+    height:auto;
+    display:inline;
+    border-radius:0;
+    background:transparent;
+    color:white;
+    font-size:12px;
+  }
+  .feature-question:hover .feature-line{
+    background:transparent;
+    border-color:white;
+    color:white;
+  }
+}
+
+/* Daily Slim gets an equal, outcome-led campaign moment beneath Menopause Balance. */
+.daily-spotlight{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(44px,5vw,76px) max(24px,calc((100vw - 1400px)/2));
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);
+  gap:clamp(34px,5vw,76px);
+  align-items:stretch;
+  background:linear-gradient(135deg,#302642 0%,#49385f 58%,#705a91 100%);
+  color:white;
+}
+.daily-spotlight::before{
+  content:'';
+  position:absolute;
+  z-index:-1;
+  width:410px;
+  height:410px;
+  left:-220px;
+  bottom:-265px;
+  border:58px solid rgba(255,255,255,.055);
+  border-radius:50%;
+}
+.daily-spotlight__copy{
+  max-width:760px;
+  padding-block:clamp(18px,2vw,32px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+}
+.daily-spotlight__copy h2{
+  max-width:12ch;
+  margin:18px 0;
+  color:white;
+  font-size:clamp(48px,5vw,76px);
+  line-height:.94;
+}
+.daily-spotlight__lead{
+  max-width:54ch;
+  margin:0;
+  color:rgba(255,255,255,.78);
+  font-size:clamp(15px,1.3vw,18px);
+  line-height:1.55;
+}
+.daily-spotlight__benefits{
+  width:100%;
+  margin:28px 0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  list-style:none;
+}
+.daily-spotlight__benefits li{
+  min-height:68px;
+  padding:13px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;
+  background:rgba(255,255,255,.075);
+  font-size:13px;
+  font-weight:650;
+  line-height:1.3;
+}
+.daily-spotlight__benefits li span{
+  width:23px;
+  height:23px;
+  flex:0 0 23px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--honey);
+  color:var(--midnight);
+  font-size:12px;
+  font-weight:800;
+}
+.daily-spotlight__cta{
+  min-height:52px;
+  padding:14px 24px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  border-radius:999px;
+  background:var(--honey);
+  color:var(--midnight);
+  font-size:13px;
+  font-weight:750;
+  text-decoration:none;
+  transition:transform .2s,background .2s;
+}
+.daily-spotlight__cta:hover{transform:translateY(-2px);background:#ffd96f}
+.daily-spotlight__visual{
+  min-height:430px;
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--radius);
+  background:#d9cdea;
+  box-shadow:0 28px 70px rgba(16,10,28,.28);
+}
+.daily-spotlight__visual::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(35,25,51,.55),transparent 42%);
+  pointer-events:none;
+}
+.daily-spotlight__visual img{
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+  object-fit:cover;
+  object-position:50% 22%;
+  transition:transform .65s cubic-bezier(.22,.61,.36,1);
+}
+.daily-spotlight__visual:hover img{transform:scale(1.025)}
+.daily-spotlight__visual>span{
+  position:absolute;
+  z-index:1;
+  left:24px;
+  right:24px;
+  bottom:22px;
+  color:white;
+  font:650 clamp(18px,1.8vw,25px)/1.08 'Inter Tight',sans-serif;
+}
+
+/* Simplify the comparison card and let the two product choices fill the panel. */
+.feature-question .feature-compare{
+  flex:1;
+  width:100%;
+  margin:6px 0 0;
+  display:grid;
+  grid-template-rows:repeat(2,minmax(54px,1fr));
+  gap:10px;
+  align-content:center;
+}
+.feature-question .feature-compare>span{
+  min-height:0;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:12px;
+  background:rgba(255,255,255,.09);
+  text-align:center;
+}
+.feature-question .feature-compare b{
+  font-size:clamp(16px,1.35vw,20px);
+  line-height:1.1;
+}
+.feature-question .feature-compare small{display:none}
+.feature-question .feature-line{flex:0 0 auto}
+
+/* Keep product-card headlines supportive and give the outcome bullets priority. */
+.product-path-cards h3{
+  max-width:19ch;
+  margin:12px auto 18px;
+  font-size:clamp(24px,2.15vw,34px);
+  line-height:1.02;
+}
+.product-path-cards .bf-product-cta-stack{gap:16px}
+.product-path-cards .bf-product-benefits--cta li{
+  gap:6px;
+  font-size:12px;
+  font-weight:650;
+  line-height:1.3;
+}
+.product-path-cards .bf-product-benefits--cta li svg{
+  width:16px;
+  height:16px;
+  flex-basis:16px;
+}
+
+/* Keep the two product cards on the same rhythm: matching headline space,
+   equal benefit rows, and a shared CTA baseline. */
+@media(min-width:821px){
+  .product-path-cards article{
+    height:100%;
+  }
+  .product-path-cards article h3{
+    min-height:clamp(70px,5.4vw,94px);
+  }
+  .product-path-cards article>ul{
+    min-height:126px;
+    display:grid;
+    grid-template-rows:repeat(3,minmax(0,1fr));
+    align-content:stretch;
+  }
+  .product-path-cards article>ul>li{
+    display:flex;
+    align-items:center;
+  }
+}
+
+@media(max-width:820px){
+  .daily-spotlight{
+    padding:56px 20px;
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+  .daily-spotlight__copy{max-width:none;padding:0}
+  .daily-spotlight__copy h2{max-width:11ch;font-size:clamp(46px,9vw,64px)}
+  .daily-spotlight__benefits li{font-size:12.5px}
+  .daily-spotlight__visual{min-height:430px}
+  .daily-spotlight__visual img{object-position:50% 18%}
+
+  .feature-question{min-height:330px}
+  .feature-question h3{margin:16px auto 10px}
+  .feature-question .feature-compare{margin-top:4px;gap:9px}
+  .feature-question .feature-compare b{font-size:17px}
+  .feature-question .feature-line{margin-top:14px}
+
+  .product-path-cards h3{font-size:28px}
+  .product-path-cards .bf-product-benefits--cta li{font-size:11.5px;line-height:1.3}
+}
+
+@media(max-width:520px){
+  /* Add breathing room between the stacked hero product buttons on narrow screens. */
+  .hero-product-actions.bf-product-cta-row{
+    row-gap:24px;
+  }
+  .daily-spotlight{padding:48px 16px;gap:24px}
+  .manifesto h2,.manifesto h2 em{max-width:100%;overflow-wrap:break-word}
+  .manifesto h2 em{display:block}
+  .daily-spotlight__copy h2{max-width:100%;margin:15px 0;font-size:40px;overflow-wrap:break-word;text-wrap:wrap}
+  .daily-spotlight__lead{max-width:100%;font-size:15px;overflow-wrap:break-word}
+  .daily-spotlight__benefits{margin:22px 0;grid-template-columns:1fr;gap:8px}
+  .daily-spotlight__benefits li{min-height:50px;padding:11px 13px;font-size:13px}
+  .daily-spotlight__cta{width:100%}
+  .daily-spotlight__visual{min-height:350px}
+  .daily-spotlight__visual>span{left:18px;right:18px;bottom:17px;max-width:17ch;font-size:18px;overflow-wrap:break-word}
+
+  .feature-question{min-height:310px;padding:22px}
+  .feature-question h3{width:min(100%,11ch);margin:14px auto 10px;font-size:30px}
+  .feature-question .feature-compare{grid-template-rows:repeat(2,minmax(52px,1fr));gap:8px}
+  .feature-question .feature-compare>span{padding:10px}
+  .feature-question .feature-compare b{font-size:17px}
+  .feature-question .feature-line{margin-top:12px}
+
+  .product-path-cards h3{margin-bottom:16px;font-size:26px}
+  .product-path-cards .bf-product-benefits--cta ul{gap:8px}
+  .product-path-cards .bf-product-benefits--cta li{font-size:11.5px;line-height:1.28}
+  .product-path-cards .bf-product-benefits--cta li svg{width:15px;height:15px;flex-basis:15px}
+}
+
+/* Compact Daily Slim introduction: mirrors the concise statement above. */
+.daily-spotlight{
+  min-height:0;
+  padding:clamp(62px,7vw,104px) max(24px,calc((100vw - 1400px)/2));
+  grid-template-columns:120px minmax(0,1fr) minmax(250px,.45fr);
+  gap:clamp(35px,5vw,80px);
+  align-items:start;
+  background:linear-gradient(135deg,#302642 0%,#49385f 64%,#675083 100%);
+}
+.daily-spotlight::before{
+  width:330px;
+  height:330px;
+  left:auto;
+  right:-170px;
+  top:-205px;
+  bottom:auto;
+  border-width:46px;
+}
+.daily-spotlight::after{
+  content:'';
+  position:absolute;
+  z-index:-1;
+  left:max(24px,calc((100vw - 1400px)/2));
+  bottom:30px;
+  width:88px;
+  height:2px;
+  background:linear-gradient(90deg,var(--honey) 0 12%,rgba(255,255,255,.45) 12% 100%);
+}
+.daily-spotlight__index{
+  margin:9px 0 0;
+  color:var(--honey);
+  font:600 9px/1.5 Consolas,monospace;
+  letter-spacing:.14em;
+}
+.daily-spotlight>h2{
+  max-width:11ch;
+  color:white;
+  font-size:clamp(46px,6vw,90px);
+}
+.daily-spotlight>h2 em{
+  color:#cfc0ea;
+  font-style:normal;
+}
+.daily-spotlight__notes{
+  align-self:end;
+  padding-bottom:7px;
+}
+.daily-spotlight__notes p{
+  max-width:34ch;
+  margin:0 0 23px;
+  color:rgba(255,255,255,.76);
+}
+.daily-spotlight__notes .text-link{
+  color:white;
+  border-color:rgba(255,255,255,.7);
+}
+
+@media(max-width:1100px){
+  .daily-spotlight{grid-template-columns:90px minmax(0,1fr) minmax(220px,.45fr)}
+}
+
+@media(max-width:820px){
+  .daily-spotlight{
+    padding:58px 20px;
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+  .daily-spotlight>h2{max-width:10ch;font-size:clamp(47px,9vw,64px)}
+  .daily-spotlight__notes{display:flex;justify-content:space-between;gap:28px;align-items:end}
+  .daily-spotlight__notes p{margin:0}
+}
+
+@media(max-width:520px){
+  .daily-spotlight{padding:50px 16px;gap:18px}
+  .daily-spotlight::after{left:16px;bottom:22px}
+  .daily-spotlight>h2{max-width:100%;font-size:46px;overflow-wrap:break-word}
+  .daily-spotlight>h2 em{display:block}
+  .daily-spotlight__notes{display:block}
+  .daily-spotlight__notes p{max-width:31ch;margin:0 0 20px;font-size:15px;line-height:1.55}
+}
+
+/* Customer recognition stories: one clear situation-led section per formula. */
+.fit-check{
+  padding:clamp(64px,7vw,108px) max(24px,calc((100vw - 1400px)/2));
+  display:grid;
+  grid-template-columns:minmax(340px,.72fr) minmax(0,1.28fr);
+  gap:clamp(42px,6vw,96px);
+  align-items:stretch;
+  background:
+    radial-gradient(circle at 94% 9%,rgba(146,122,190,.16) 0 110px,transparent 111px),
+    linear-gradient(135deg,#fcf9f4 0%,#f6f0f8 100%);
+  color:var(--midnight);
+}
+.fit-check--menopause{
+  background:
+    radial-gradient(circle at 5% 92%,rgba(255,204,82,.18) 0 105px,transparent 106px),
+    linear-gradient(135deg,#e9def4 0%,#f8f3fa 55%,#fcf9f4 100%);
+}
+.fit-check--menopause .fit-check__visual{order:2}
+.fit-check--menopause .fit-check__copy{order:1}
+.fit-check__visual{
+  width:100%;
+  aspect-ratio:4 / 3;
+  min-height:0;
+  align-self:center;
+  position:relative;
+  overflow:hidden;
+  border-radius:22px;
+  background:#d9cdea;
+  box-shadow:0 28px 70px rgba(42,31,61,.15);
+  color:white;
+  text-decoration:none;
+}
+.fit-check__visual::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 58%,rgba(26,18,39,.78) 100%);
+  pointer-events:none;
+}
+.fit-check__visual img{
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+  object-fit:cover;
+  object-position:center center;
+  transition:transform .6s cubic-bezier(.22,.61,.36,1);
+}
+.fit-check__visual:hover img{transform:scale(1.01)}
+.fit-check__visual>span{
+  position:absolute;
+  z-index:1;
+  left:26px;
+  bottom:24px;
+  padding:9px 14px;
+  border:1px solid rgba(255,255,255,.6);
+  border-radius:999px;
+  background:rgba(33,23,49,.42);
+  backdrop-filter:blur(10px);
+  color:white;
+  font-size:13px;
+  font-weight:750;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.fit-check__copy{
+  align-self:center;
+  max-width:790px;
+}
+.fit-check__copy .eyebrow{margin-bottom:16px;color:#765ba3}
+.fit-check__copy h2{
+  max-width:9ch;
+  margin:0;
+  font-size:clamp(56px,6.4vw,92px);
+  line-height:.88;
+}
+.fit-check__intro{
+  max-width:44ch;
+  margin:22px 0 26px;
+  color:var(--soft);
+  font-size:clamp(17px,1.35vw,21px);
+  line-height:1.5;
+}
+.fit-check__list{
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+  list-style:none;
+}
+.fit-check__list li{
+  min-height:86px;
+  padding:16px 17px 16px 43px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  border:1px solid rgba(45,37,65,.12);
+  border-radius:14px;
+  background:rgba(255,255,255,.62);
+  box-shadow:0 10px 28px rgba(45,37,65,.045);
+  color:#4f465d;
+  font-size:16px;
+  line-height:1.42;
+}
+.fit-check__list li::before{
+  content:'';
+  width:9px;
+  height:9px;
+  position:absolute;
+  left:18px;
+  top:24px;
+  border-radius:50%;
+  background:var(--honey);
+  box-shadow:0 0 0 5px rgba(255,204,82,.18);
+}
+.fit-check__list strong{color:var(--midnight);font-weight:760}
+.fit-check__cta{
+  width:fit-content;
+  min-height:54px;
+  margin-top:25px;
+  padding:15px 24px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:999px;
+  background:var(--midnight);
+  color:white;
+  font-size:14px;
+  font-weight:750;
+  text-align:center;
+  text-decoration:none;
+  transition:transform .2s,background .2s;
+}
+.fit-check__cta:hover{transform:translateY(-2px);background:#4a3a61}
+
+/* The review title now stands on its own without a competing side paragraph. */
+.films-head{grid-template-columns:1fr}
+.films-head>div{max-width:920px}
+
+@media(max-width:1000px){
+  .fit-check{grid-template-columns:minmax(280px,.75fr) minmax(0,1.25fr);gap:34px}
+  .fit-check__visual{min-height:0}
+  .fit-check__list{grid-template-columns:1fr}
+  .fit-check__list li{min-height:68px}
+}
+
+@media(max-width:820px){
+  .fit-check{
+    padding:58px 20px;
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+  .fit-check--menopause .fit-check__visual,
+  .fit-check--menopause .fit-check__copy{order:initial}
+  .fit-check__visual{min-height:0}
+  .fit-check__copy{max-width:none}
+  .fit-check__copy h2{font-size:clamp(54px,11vw,76px)}
+  .fit-check__list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:520px){
+  .fit-check{padding:48px 16px;gap:24px}
+  .fit-check__visual{min-height:0;aspect-ratio:4 / 5;border-radius:16px}
+  .fit-check__visual img{object-fit:cover;object-position:center center}
+  .fit-check__visual>span{left:16px;bottom:16px;font-size:11px}
+  .fit-check__copy h2{font-size:51px}
+  .fit-check__intro{margin:17px 0 21px;font-size:16px}
+  .fit-check__list{grid-template-columns:1fr;gap:8px}
+  .fit-check__list li{min-height:0;padding:13px 14px 13px 39px;font-size:15px}
+  .fit-check__list li::before{left:16px;top:19px;width:8px;height:8px}
+  .fit-check__cta{width:100%;margin-top:20px}
+}
+
+/* Keep the two formula cards simple, balanced and clear at every width. */
+.philosophy-image,
+.principle-list{min-width:0;width:100%}
+.principle-list li{
+  min-width:0;
+  min-height:210px;
+  overflow:hidden;
+}
+.principle-list li>div{min-width:0}
+.principle-list h3{
+  max-width:100%;
+  overflow-wrap:break-word;
+  text-wrap:balance;
+}
+.principle-list p{
+  max-width:31ch;
+  margin:16px 0 0;
+  display:block;
+  color:rgba(252,249,244,.76);
+  font-size:clamp(16px,1.35vw,19px);
+  line-height:1.5;
+  text-wrap:balance;
+}
+
+@media(max-width:1100px){
+  .philosophy-spread{grid-template-columns:1fr;gap:24px}
+  .philosophy-image{height:400px;max-width:none;aspect-ratio:auto}
+  .philosophy-image img{width:100%;height:100%;object-position:center 48%}
+  .principle-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .principle-list li{min-height:190px;padding:26px}
+}
+
+@media(max-width:520px){
+  .philosophy-image{height:320px}
+  .principle-list{grid-template-columns:1fr;gap:10px}
+  .principle-list li{min-height:145px;padding:20px}
+  .principle-list h3{font-size:34px}
+  .principle-list p{margin-top:12px;font-size:16px;line-height:1.45}
+}
+
+/* Compact the situation-led product sections and keep the products in focus. */
+.fit-check{
+  padding-block:clamp(44px,5vw,70px);
+  grid-template-columns:minmax(280px,.62fr) minmax(0,1.38fr);
+  gap:clamp(30px,4vw,58px);
+}
+.fit-check--menopause{grid-template-columns:minmax(0,1.38fr) minmax(280px,.62fr)}
+.fit-check__visual{min-height:480px;max-height:500px}
+.fit-check__visual img{object-position:50% 50%}
+.fit-check--menopause .fit-check__visual img{object-position:50% 50%}
+.fit-check__copy h2{font-size:clamp(50px,5.2vw,74px)}
+.fit-check__intro{margin:16px 0 20px;font-size:clamp(16px,1.15vw,19px)}
+.fit-check__list{gap:8px}
+.fit-check__list li{min-height:66px;padding:12px 14px 12px 40px;font-size:15px;line-height:1.35}
+.fit-check__list li::before{left:16px;top:20px}
+.fit-check__cta{min-height:49px;margin-top:18px;padding:12px 21px}
+
+/* Match the reference: each desktop formula message reads as one straight line. */
+@media(min-width:821px){
+  .principle-list p{
+    max-width:none;
+    white-space:nowrap;
+    font-size:clamp(14px,1.15vw,18px);
+  }
+}
+
+@media(max-width:820px){
+  .fit-check{padding:42px 20px;grid-template-columns:1fr;gap:22px}
+  .fit-check--menopause{grid-template-columns:1fr}
+  .fit-check__visual{min-height:300px;max-height:320px}
+  .fit-check__copy h2{font-size:clamp(48px,9vw,62px)}
+  .fit-check__intro{margin:14px 0 18px}
+  .fit-check__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fit-check__list li{min-height:86px;padding:12px 12px 12px 36px;font-size:14px}
+  .fit-check__list li::before{left:14px;top:19px}
+}
+
+@media(max-width:520px){
+  .fit-check{padding:34px 16px;gap:18px}
+  .fit-check__visual{
+    width:100%;
+    min-height:0;
+    max-height:none;
+    aspect-ratio:4/3;
+  }
+  .fit-check__visual img,
+  .fit-check--menopause .fit-check__visual img{
+    object-fit:cover;
+    object-position:50% 50%;
+  }
+  .fit-check__copy .eyebrow{margin-bottom:10px}
+  .fit-check__copy h2{font-size:44px}
+  .fit-check__intro{margin:12px 0 16px;font-size:15px}
+  .fit-check__list{grid-template-columns:1fr;gap:6px}
+  .fit-check__list li{min-height:0;padding:11px 12px 11px 36px;font-size:14px;line-height:1.32}
+  .fit-check__list li::before{top:17px}
+  .fit-check__cta{min-height:46px;margin-top:14px;padding:11px 16px;font-size:13px}
+  .principle-list p{white-space:normal}
+}
+
+/* Mobile Homepage: simplify testimonial actions and remove the comparison card. */
+@media(max-width:520px){
+  .films{padding-bottom:36px}
+  .films .site-reviews__actions.bf-product-cta-row{
+    width:100%;
+    margin:20px auto 0!important;
+    padding:0!important;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px!important;
+  }
+  .films .site-reviews__actions .bf-product-cta-stack{
+    width:100%;
+    gap:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  .films .site-reviews__actions .bf-product-benefits--cta{
+    display:none!important;
+  }
+  .films .site-reviews__actions .bf-product-cta-stack>.button{
+    width:100%;
+    min-height:56px;
+    padding:12px 14px 12px 20px!important;
+    display:flex;
+    align-items:center;
+    justify-content:space-between!important;
+    border-radius:15px!important;
+    box-shadow:0 10px 24px rgba(45,37,65,.12)!important;
+    font-size:14px;
+    font-weight:750;
+    text-align:left;
+  }
+  .films .site-reviews__actions .button::after{
+    content:'→';
+    width:32px;
+    height:32px;
+    flex:0 0 32px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    font-size:16px;
+    line-height:1;
+  }
+  .films .site-reviews__actions .button-midnight{
+    border:1px solid #2d2541!important;
+    background:#2d2541!important;
+    color:#fff!important;
+  }
+  .films .site-reviews__actions .button-midnight::after{
+    background:#8b7ab8;
+    color:#fff;
+  }
+  .films .site-reviews__actions .button-midnight-outline{
+    border:1px solid #8b7ab8!important;
+    background:#f8f4fb!important;
+    color:#2d2541!important;
+  }
+  .films .site-reviews__actions .button-midnight-outline::after{
+    background:#e2d7ef;
+    color:#2d2541;
+  }
+
+  .discovery-grid{
+    grid-template-rows:540px auto minmax(370px,auto)!important;
+  }
+  .feature-question{
+    display:none!important;
+  }
+}
+
+/* Final homepage polish: clearer closing benefits and a truly aligned footer mark. */
+.footer-brand .brand-wordmark--footer img{
+  transform:translateX(-23px);
+}
+
+@media(max-width:820px){
+  .footer-brand .brand-wordmark--footer img{
+    transform:translateX(-20px);
+  }
+}
+
+@media(min-width:821px){
+  .finale-actions .bf-product-benefits--cta ul{
+    column-gap:12px;
+  }
+  .finale-actions .bf-product-benefits--cta li{
+    font-size:12.5px;
+    line-height:1.3;
+    white-space:nowrap;
+  }
+}
+
+/* Mobile-only readability pass for hero, discovery and testimonial benefits. */
+@media(max-width:520px){
+  /* Lead with the product choices instead of repeating the hero explanation. */
+  .cover-copy>p:not(.eyebrow){display:none}
+  .hero-product-actions{
+    margin-top:22px;
+  }
+
+  /* Keep each product's three hero outcomes large and evenly spaced in one row. */
+  .hero-product-actions .bf-product-benefits--cta ul{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:9px;
+    margin-top:6px;
+  }
+  .hero-product-actions .bf-product-benefits--cta li{
+    align-items:flex-start;
+    gap:5px;
+    font-size:12px;
+    font-weight:650;
+    line-height:1.25;
+  }
+  .hero-product-actions .bf-product-benefits--cta li svg{
+    width:16px;
+    height:16px;
+    flex-basis:16px;
+  }
+
+  /* Make the Daily Slim image labels clear against every part of the photos. */
+  .feature-story .feature-kicker,
+  .feature-night .feature-kicker{
+    max-width:calc(100% - 40px);
+    padding:7px 10px;
+    border:1px solid rgba(255,255,255,.34);
+    border-radius:999px;
+    background:rgba(30,22,44,.76);
+    box-shadow:0 7px 20px rgba(24,16,35,.2);
+    color:white;
+    font:700 12px/1.25 'Inter Tight',sans-serif;
+    letter-spacing:.08em;
+    text-shadow:0 1px 2px rgba(0,0,0,.42);
+    backdrop-filter:blur(7px);
+  }
+  .feature-story .feature-kicker{left:20px;top:20px}
+  .feature-night .feature-kicker{left:18px;top:18px}
+
+  /* Enlarge the Menopause Balance outcomes without covering the portrait. */
+  .feature-formula .feature-benefits{
+    width:64%;
+    max-width:240px;
+    gap:9px;
+    font-size:13px;
+    font-weight:650;
+    line-height:1.3;
+  }
+  .feature-formula .feature-benefits li{
+    padding:5px 7px;
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:8px;
+    background:rgba(34,25,50,.28);
+    backdrop-filter:blur(4px);
+  }
+
+  /* Present testimonial outcomes as engaging horizontal benefit cards. */
+  .films .bf-product-cta-stack{
+    gap:12px;
+    padding:14px;
+    border:1px solid rgba(77,61,105,.13);
+    border-radius:16px;
+    background:rgba(255,255,255,.5);
+    box-shadow:0 12px 32px rgba(45,37,65,.07);
+  }
+  .films .bf-product-benefits--cta ul{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
+  }
+  .films .bf-product-benefits--cta li{
+    min-width:0;
+    min-height:84px;
+    padding:10px 7px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    gap:7px;
+    border:1px solid rgba(139,122,184,.18);
+    border-radius:11px;
+    background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(235,226,244,.72));
+    color:var(--midnight);
+    font-size:12px;
+    font-weight:650;
+    line-height:1.25;
+    text-align:center;
+  }
+  .films .bf-product-benefits--cta li svg{
+    width:19px;
+    height:19px;
+    flex:0 0 19px;
+    padding:4px;
+    overflow:visible;
+    border-radius:50%;
+    background:rgba(139,122,184,.12);
+    stroke:#765ba3;
+  }
+}
+
+/* Mobile refinement: simple horizontal benefits and a tighter closing hero. */
+@media(max-width:520px){
+  .films .bf-product-cta-stack{
+    gap:10px;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+  }
+  .films .bf-product-benefits--cta ul{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;
+  }
+  .films .bf-product-benefits--cta li{
+    min-height:0;
+    padding:0;
+    flex-direction:row;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:6px;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    color:var(--midnight);
+    font-size:12px;
+    font-weight:600;
+    line-height:1.3;
+    text-align:left;
+  }
+  .films .bf-product-benefits--cta li svg{
+    width:16px;
+    height:16px;
+    flex:0 0 16px;
+    padding:0;
+    border-radius:0;
+    background:transparent;
+    stroke:var(--lavender);
+  }
+
+  .finale{
+    height:clamp(520px,128vw,540px);
+    min-height:520px;
+  }
+}
+
+/* Replace symptom-list dots with clear, branded line icons. */
+.fit-check-icon-library{position:absolute;width:0;height:0;overflow:hidden}
+.fit-check__list li{display:flex;align-items:center;gap:11px;padding-left:14px}
+.fit-check__list li::before{display:none}
+.fit-check__icon{
+  width:27px;
+  height:27px;
+  flex:0 0 27px;
+  padding:4px;
+  border-radius:9px;
+  background:rgba(146,122,190,.14);
+  color:#765ba3;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.65;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.fit-check--menopause .fit-check__icon{background:rgba(118,91,163,.14);color:#60477f}
+
+@media(max-width:820px){
+  .fit-check__list li{padding-left:12px}
+}
+@media(max-width:520px){
+  .fit-check__list li{padding-left:12px}
+  .fit-check__icon{width:25px;height:25px;flex-basis:25px;padding:3px}
+}
+
+@media(max-width:520px){
+  .films .film-actions.bf-product-cta-row{
+    width:100%;margin:18px auto 0!important;padding:0!important;
+    display:grid!important;grid-template-columns:1fr!important;gap:10px!important
+  }
+  .films .film-actions .bf-product-cta-stack{
+    width:100%;gap:0!important;padding:0!important;border:0!important;
+    border-radius:0!important;background:transparent!important;box-shadow:none!important
+  }
+  .films .film-actions .bf-product-benefits--cta{display:none!important}
+  .films .film-actions .bf-product-cta-stack>.button{
+    width:100%;min-height:56px;padding:12px 14px 12px 20px!important;
+    display:flex;align-items:center;justify-content:space-between!important;
+    border-radius:15px!important;box-shadow:0 10px 24px rgba(45,37,65,.12)!important;
+    font-size:14px;font-weight:750;text-align:left
+  }
+  .films .film-actions .button::after{
+    content:'→';width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;
+    border-radius:50%;font-size:16px;line-height:1
+  }
+  .films .film-actions .button-midnight{
+    border:1px solid #2d2541!important;background:#2d2541!important;color:#fff!important
+  }
+  .films .film-actions .button-midnight::after{background:#8b7ab8;color:#fff}
+  .films .film-actions .button-midnight-outline{
+    border:1px solid #8b7ab8!important;background:#f8f4fb!important;color:#2d2541!important
+  }
+  .films .film-actions .button-midnight-outline::after{background:#e2d7ef;color:#2d2541}
+}
+
+
+
+/* Keep one clear action in the homepage finale. */
+.finale-copy{width:min(760px,calc(100vw - 48px))}
+.finale-copy h2{max-width:11ch}
+.finale-copy>p:not(.eyebrow){max-width:38ch;margin:16px 0 22px;line-height:1.5}
+.finale-actions{margin-top:0}
+@media(max-width:820px){
+  .finale-copy{width:auto}
+}
+
+/* Restore the secondary About link beside the main hero action. */
+.hero-product-actions{width:auto;display:flex;flex-direction:row;align-items:center;gap:18px}
+.hero-product-actions>.button{width:auto;min-height:54px;justify-content:space-between;padding-inline:24px}
+@media(max-width:820px){
+  .hero-product-actions{width:100%;flex-direction:column;align-items:stretch;gap:9px}
+  .hero-product-actions>.button{width:100%;min-height:50px}
+  .hero-product-actions>.cover-link{align-self:flex-start;margin-top:3px}
+}
+
+/* Keep the comparison tile on desktop; it duplicates product choices on mobile. */
+@media(max-width:820px){
+  .discovery-grid .feature-question{display:none}
+  .discovery-grid .feature-night{grid-column:1 / -1}
+}
+@media(max-width:520px){
+  .discovery-grid{grid-template-rows:540px 500px 370px}
+}
+
+/* Keep the Menopause Balance bottle clear of its description and link. */
+@media(min-width:821px){
+  .manifesto{
+    grid-template-columns:minmax(0,1.35fr) minmax(230px,.7fr) minmax(190px,.48fr);
+    gap:clamp(24px,3vw,48px);
+    align-items:center;
+  }
+  .manifesto h2{grid-column:1}
+  .manifesto-notes{grid-column:2;align-self:center;max-width:34ch;padding:0}
+  .manifesto-product{
+    position:relative;grid-column:3;grid-row:1;justify-self:center;align-self:center;
+    width:100%;height:clamp(290px,30vw,390px);max-width:100%;object-fit:contain;
+    right:auto;top:auto;bottom:auto;transform:none;opacity:1;
+    filter:drop-shadow(0 16px 24px rgba(45,37,65,.16));
+  }
+}
+@media(max-width:820px){
+  .manifesto{grid-template-columns:minmax(0,1fr);gap:20px;overflow:hidden}
+  .manifesto h2,.manifesto-notes,.manifesto-product{grid-column:1}
+  .manifesto-notes{display:block;max-width:34ch;align-self:auto;padding:0}
+  .manifesto-notes p{margin-bottom:18px}
+  .manifesto-product{
+    position:relative;grid-row:auto;justify-self:end;align-self:center;
+    width:min(240px,62vw);height:260px;max-width:100%;object-fit:contain;
+    right:auto;top:auto;bottom:auto;transform:none;margin:-4px 8px -18px 0;opacity:1;
+    filter:drop-shadow(0 12px 20px rgba(45,37,65,.14));
+  }
+}
+@media(max-width:520px){
+  .manifesto-product{width:min(220px,62vw);height:238px;margin:-4px 2px -16px 0}
+}
+
+/* Match the product layout above and keep Daily Slim copy unobstructed. */
+@media(min-width:821px){
+  .daily-spotlight{
+    grid-template-columns:minmax(0,1.35fr) minmax(230px,.7fr) minmax(190px,.48fr);
+    gap:clamp(24px,3vw,48px);
+    align-items:center;
+  }
+  .daily-spotlight>h2{grid-column:1}
+  .daily-spotlight__notes{grid-column:2;align-self:center;max-width:34ch;padding:0}
+  .daily-spotlight__product{
+    position:relative;grid-column:3;grid-row:1;justify-self:center;align-self:center;
+    display:block;width:100%;height:clamp(290px,30vw,390px);max-width:100%;object-fit:contain;
+    filter:drop-shadow(0 16px 24px rgba(12,8,24,.3));
+  }
+}
+
+/* Final image sizing override: keep both supplied square compositions intact. */
+@media(min-width:1101px){
+  .manifesto{
+    grid-template-columns:minmax(0,1.35fr) minmax(230px,.7fr) 350px;
+    gap:clamp(24px,3vw,48px);
+    align-items:center;
+  }
+  .manifesto-product,
+  .daily-spotlight__product{
+    width:min(100%,320px);
+    height:auto;
+    aspect-ratio:1;
+    object-fit:cover;
+    object-position:center;
+    margin:0;
+  }
+  .daily-spotlight__product{justify-self:center;}
+}
+
+@media(max-width:820px){
+  .manifesto-product,
+  .daily-spotlight__product{
+    width:100%;
+    height:auto;
+    aspect-ratio:1;
+    object-fit:cover;
+    object-position:center;
+    margin:0;
+  }
+}
+@media(max-width:820px){
+  .daily-spotlight{grid-template-columns:minmax(0,1fr);gap:20px;overflow:hidden}
+  .daily-spotlight>h2,.daily-spotlight__notes,.daily-spotlight__product{grid-column:1}
+  .daily-spotlight__notes{display:block;max-width:34ch;align-self:auto;padding:0}
+  .daily-spotlight__notes p{margin:0 0 18px}
+  .daily-spotlight__product{
+    position:relative;grid-row:auto;justify-self:end;align-self:center;display:block;
+    width:min(240px,62vw);height:260px;max-width:100%;object-fit:contain;
+    margin:-4px 8px -18px 0;filter:drop-shadow(0 12px 20px rgba(12,8,24,.28));
+  }
+}
+@media(max-width:520px){
+  .daily-spotlight__product{width:min(220px,62vw);height:238px;margin:-4px 2px -16px 0}
+}
+
+/* Keep both product introductions side by side on phones. */
+@media(max-width:820px){
+  .manifesto{
+    position:relative;
+    grid-template-columns:minmax(0,1.2fr) minmax(118px,.8fr);
+    grid-template-rows:auto auto;
+    gap:10px 0;
+    padding:38px 20px;
+    overflow:hidden;
+    align-items:center;
+  }
+  .manifesto h2{
+    grid-column:1;
+    grid-row:1;
+    z-index:1;
+    max-width:12ch;
+    font-size:clamp(31px,8vw,39px);
+    line-height:.98;
+  }
+  .manifesto-notes{
+    grid-column:1;
+    grid-row:2;
+    z-index:1;
+    max-width:none;
+    padding:4px 0 0;
+  }
+  .manifesto-notes p{
+    margin:0 0 14px;
+    font-size:13px;
+    line-height:1.48;
+  }
+  .manifesto-notes .text-link{font-size:11px;line-height:1.35}
+  .manifesto-product{
+    position:relative;
+    grid-column:2;
+    grid-row:1/3;
+    z-index:0;
+    justify-self:end;
+    align-self:center;
+    width:calc(100% + 18px);
+    height:clamp(210px,58vw,270px);
+    max-width:none;
+    margin:0 -8px 0 -10px;
+    object-fit:contain;
+    filter:drop-shadow(0 12px 20px rgba(45,37,65,.16));
+  }
+  .daily-spotlight{
+    position:relative;
+    grid-template-columns:minmax(0,1.2fr) minmax(118px,.8fr);
+    grid-template-rows:auto auto;
+    gap:10px 0;
+    padding:38px 20px;
+    overflow:hidden;
+    align-items:center;
+  }
+  .daily-spotlight>h2{
+    grid-column:1;
+    grid-row:1;
+    z-index:1;
+    max-width:12ch;
+    font-size:clamp(31px,8vw,39px);
+    line-height:.98;
+  }
+  .daily-spotlight__notes{
+    grid-column:1;
+    grid-row:2;
+    z-index:1;
+    display:block;
+    max-width:none;
+    align-self:auto;
+    padding:4px 0 0;
+  }
+  .daily-spotlight__notes p{
+    margin:0 0 14px;
+    font-size:13px;
+    line-height:1.48;
+  }
+  .daily-spotlight__notes .text-link{font-size:11px;line-height:1.35}
+  .daily-spotlight__product{
+    position:relative;
+    grid-column:2;
+    grid-row:1/3;
+    z-index:0;
+    justify-self:end;
+    align-self:center;
+    display:block;
+    width:calc(100% + 18px);
+    height:clamp(210px,58vw,270px);
+    max-width:none;
+    margin:0 -8px 0 -10px;
+    object-fit:contain;
+    filter:drop-shadow(0 12px 20px rgba(12,8,24,.28));
+  }
+}
+
+@media(max-width:380px){
+  .manifesto{grid-template-columns:minmax(0,1.12fr) minmax(104px,.88fr);padding-inline:14px}
+  .daily-spotlight{grid-template-columns:minmax(104px,.88fr) minmax(0,1.12fr);padding-inline:14px}
+  .manifesto h2,.daily-spotlight>h2{font-size:30px}
+  .manifesto-notes p,.daily-spotlight__notes p{font-size:12px}
+  .manifesto-product,.daily-spotlight__product{height:214px;width:calc(100% + 14px);margin-right:-6px;margin-left:-8px}
+}
+
+/* Alternate the Daily Slim mobile feature: product left, copy right. */
+@media(max-width:820px){
+  .daily-spotlight{grid-template-columns:minmax(112px,.82fr) minmax(0,1.18fr);column-gap:12px}
+  .daily-spotlight>h2,.daily-spotlight__notes{grid-column:2;padding-left:8px}
+  .daily-spotlight__product{grid-column:1;justify-self:start;margin-left:-8px;margin-right:-10px}
+}
+@media(max-width:380px){
+  .daily-spotlight{column-gap:8px}
+  .daily-spotlight>h2,.daily-spotlight__notes{padding-left:4px}
+}
+
+/* Trim the final mobile hero while preserving breathing room after its CTA. */
+@media(max-width:520px){
+  .finale{height:clamp(420px,100vw,470px);min-height:420px}
+  .finale-copy{top:32px}
+  .finale-actions{margin-top:18px}
+}
+
+/* Homepage product imagery: use the full square compositions without awkward cropping. */
+@media(min-width:821px){
+  .manifesto-product,
+  .daily-spotlight__product{
+    width:350px;
+    height:390px;
+    max-width:100%;
+    aspect-ratio:auto;
+    object-fit:cover;
+    object-position:center;
+    border-radius:14px;
+  }
+}
+
+@media(max-width:820px){
+  .manifesto,
+  .daily-spotlight{
+    grid-template-columns:minmax(145px,.92fr) minmax(0,1.08fr);
+    grid-template-rows:auto auto;
+    column-gap:16px;
+    overflow:hidden;
+  }
+  .manifesto-product,
+  .daily-spotlight__product{
+    width:100%;
+    height:auto;
+    aspect-ratio:35 / 39;
+    max-width:none;
+    object-fit:cover;
+    object-position:center;
+    margin:0;
+    border-radius:12px;
+  }
+  .manifesto-product{grid-column:2;grid-row:1/3;justify-self:stretch;}
+  .manifesto h2,.manifesto-notes{grid-column:1;}
+  .daily-spotlight__product{grid-column:1;grid-row:1/3;justify-self:stretch;}
+  .daily-spotlight>h2,.daily-spotlight__notes{grid-column:2;padding-left:0;}
+}
+
+@media(max-width:520px){
+  .manifesto,
+  .daily-spotlight{
+    grid-template-columns:minmax(132px,.9fr) minmax(0,1.1fr);
+    column-gap:12px;
+    padding-inline:16px;
+  }
+}
+
+@media(max-width:380px){
+  .manifesto,
+  .daily-spotlight{grid-template-columns:minmax(120px,.9fr) minmax(0,1.1fr);column-gap:10px;padding-inline:14px;}
+}
+
+/* Mirror the Menopause Balance editorial layout: bottle, copy, then headline. */
+@media(min-width:821px){
+  .daily-spotlight{
+    grid-template-columns:minmax(190px,.78fr) minmax(190px,.9fr) minmax(270px,1.2fr);
+    grid-template-rows:auto;
+    column-gap:clamp(24px,3.2vw,46px);
+    align-items:center;
+  }
+  .daily-spotlight__product{
+    grid-column:1;
+    grid-row:1;
+    justify-self:center;
+    width:100%;
+    height:clamp(300px,30vw,390px);
+  }
+  .daily-spotlight__notes{
+    grid-column:2;
+    grid-row:1;
+    align-self:center;
+    max-width:38ch;
+    padding:0;
+  }
+  .daily-spotlight>h2{grid-column:3;grid-row:1;max-width:13ch;margin:0;font-size:clamp(48px,4.8vw,70px)}
+}
+
+/* Subtle desktop hover feedback for the homepage editorial links. */
+@media (min-width: 821px) and (hover: hover) and (pointer: fine) {
+  #philosophy > .philosophy-link,
+  #questions .questions-intro > .text-link,
+  .site-footer .footer-note > .text-link,
+  .manifesto-notes > .text-link,
+  .daily-spotlight__notes > .text-link {
+    transition: transform 180ms ease, color 180ms ease;
+    transform-origin: left center;
+  }
+
+  #philosophy > .philosophy-link:hover,
+  #questions .questions-intro > .text-link:hover,
+  .site-footer .footer-note > .text-link:hover,
+  .manifesto-notes > .text-link:hover,
+  .daily-spotlight__notes > .text-link:hover,
+  #philosophy > .philosophy-link:focus-visible,
+  #questions .questions-intro > .text-link:focus-visible,
+  .site-footer .footer-note > .text-link:focus-visible,
+  .manifesto-notes > .text-link:focus-visible,
+  .daily-spotlight__notes > .text-link:focus-visible {
+    transform: translateY(-2px);
+  }
+
+  #philosophy > .philosophy-link span,
+  #questions .questions-intro > .text-link span,
+  .site-footer .footer-note > .text-link span,
+  .manifesto-notes > .text-link span,
+  .daily-spotlight__notes > .text-link span {
+    display: inline-block;
+    transition: transform 180ms ease;
+  }
+
+  #philosophy > .philosophy-link:hover span,
+  #questions .questions-intro > .text-link:hover span,
+  .site-footer .footer-note > .text-link:hover span,
+  .manifesto-notes > .text-link:hover span,
+  .daily-spotlight__notes > .text-link:hover span,
+  #philosophy > .philosophy-link:focus-visible span,
+  #questions .questions-intro > .text-link:focus-visible span,
+  .site-footer .footer-note > .text-link:focus-visible span,
+  .manifesto-notes > .text-link:focus-visible span,
+  .daily-spotlight__notes > .text-link:focus-visible span {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #philosophy > .philosophy-link,
+  #questions .questions-intro > .text-link,
+  .site-footer .footer-note > .text-link,
+  .manifesto-notes > .text-link,
+  .daily-spotlight__notes > .text-link,
+  #philosophy > .philosophy-link span,
+  #questions .questions-intro > .text-link span,
+  .site-footer .footer-note > .text-link span,
+  .manifesto-notes > .text-link span,
+  .daily-spotlight__notes > .text-link span {
+    transition: none;
+  }
+}
+
+/* Keep the two luxury homepage CTAs compact on mobile without stacking the label and arrow. */
+@media (max-width: 820px) {
+  body .hero-product-actions > a.shv-cta-luxury,
+  body .finale-actions > a.shv-cta-luxury {
+    width: fit-content !important;
+    min-width: 0;
+    min-height: 58px !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+}
+
+
+/* Temporary hero CTA review: three restrained treatments for Nick to compare. */
+.hero-product-actions.hero-cta-review{display:block;width:min(100%,650px);margin-top:22px}
+.hero-cta-review__options.hero-cta-review__options--selected{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hero-cta-review__options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hero-cta-review__option{min-width:0}
+.hero-cta-review__label{display:block;margin:0 0 8px;color:var(--lilac);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero-cta-review .hero-cta-review__button{position:relative;display:flex;width:100%;min-height:54px;padding:12px 16px;justify-content:space-between;gap:8px;border:1.5px solid transparent;border-radius:100px;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 8px 24px rgba(18,12,31,.12);transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease}
+.hero-cta-review__button .hero-cta-review__arrow{display:inline-flex;align-items:center;justify-content:center;min-width:20px;font-size:17px;line-height:1;transition:transform .22s ease}
+.hero-cta-review__button:hover .hero-cta-review__arrow{transform:translateX(3px)}
+.hero-cta-review .hero-cta-review__button:focus-visible,.hero-cta-review>.cover-link:focus-visible{outline:3px solid var(--honey);outline-offset:4px}
+.hero-cta-review .hero-cta-review__button--a{background:#ffedb5!important;color:var(--midnight)!important;border-color:var(--honey)!important}
+.hero-cta-review__button--a .hero-cta-review__arrow{color:#754c08}
+.hero-cta-review .hero-cta-review__button--a:hover{background:#ffdc78!important;border-color:#ffdc78!important;box-shadow:0 10px 28px rgba(245,201,90,.26)}
+.hero-cta-review .hero-cta-review__button--b{background:rgba(45,37,65,.82)!important;border:2px solid var(--honey)!important;color:#ffe598!important;box-shadow:inset 0 0 0 2px rgba(245,201,90,.16),0 8px 24px rgba(18,12,31,.18)}
+.hero-cta-review__button--b .hero-cta-review__arrow{width:29px;height:29px;min-width:29px;border-radius:50%;background:var(--honey);color:var(--midnight)}
+.hero-cta-review .hero-cta-review__button--b:hover{background:#433251!important;border-color:#ffe08b!important;color:#fff2c8!important;box-shadow:inset 0 0 0 2px rgba(245,201,90,.25),0 10px 28px rgba(18,12,31,.24)}
+.hero-cta-review .hero-cta-review__button--c{background:var(--honey)!important;border-color:var(--honey)!important;color:var(--midnight)!important;padding-right:7px}
+.hero-cta-review__button--c .hero-cta-review__arrow{width:38px;height:38px;flex:none;border-radius:50%;background:var(--cream);color:var(--midnight)}
+.hero-cta-review .hero-cta-review__button--c:hover{background:#ffdb77!important;border-color:#ffdb77!important;box-shadow:0 10px 28px rgba(245,201,90,.26)}
+.hero-cta-review>.cover-link{display:inline-block;width:fit-content;margin-top:19px;color:var(--cream);transition:color .2s ease,border-color .2s ease}
+.hero-cta-review>.cover-link:hover{color:var(--honey)}
+
+@media(min-width:821px) and (max-width:1100px){
+  .hero-product-actions.hero-cta-review{width:min(650px,60vw)}
+  .cover:has(.hero-cta-review){min-height:760px}
+}
+@media(max-width:820px){
+  .cover:has(.hero-cta-review){height:auto;min-height:max(850px,100svh);padding:180px 24px 100px}
+  .cover:has(.hero-cta-review) .cover-copy{position:relative;inset:auto;width:min(100%,650px);transform:none}
+  .hero-product-actions.hero-cta-review{width:100%;margin-top:22px}
+  .hero-cta-review__options{gap:10px}
+  .hero-cta-review>.cover-link{width:fit-content;margin-top:20px}
+}
+@media(max-width:600px){
+  .cover:has(.hero-cta-review){min-height:0;padding:155px 16px 90px}
+  .hero-cta-review__options.hero-cta-review__options--selected{grid-template-columns:1fr;gap:10px}
+  .hero-cta-review__options{grid-template-columns:1fr;gap:12px}
+  .hero-cta-review__option{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:8px}
+  .hero-cta-review__label{margin:0}
+  .hero-cta-review .hero-cta-review__button{min-height:50px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-cta-review .hero-cta-review__button,.hero-cta-review__button .hero-cta-review__arrow,.hero-cta-review>.cover-link{transition:none}
+  .hero-cta-review .hero-cta-review__button:hover{transform:none}
+  .hero-cta-review__button:hover .hero-cta-review__arrow{transform:none}
+}
+
+/* Premium arrow treatment shared by all homepage hero CTA options. */
+.hero-cta-review .hero-cta-review__button{
+  min-height:58px;
+  padding:7px 8px 7px 18px;
+}
+.hero-cta-review__button .hero-cta-review__arrow{
+  width:40px;
+  height:40px;
+  min-width:40px;
+  flex:0 0 40px;
+  border-radius:50%;
+  display:inline-grid;
+  place-items:center;
+  background-color:var(--honey);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:22px 22px;
+  font-size:0;
+  line-height:0;
+  transition:transform .25s ease,background-color .25s ease;
+}
+.hero-cta-review .hero-cta-review__button--a .hero-cta-review__arrow,
+.hero-cta-review .hero-cta-review__button--b .hero-cta-review__arrow{background-color:var(--honey)}
+.hero-cta-review .hero-cta-review__button--c .hero-cta-review__arrow{background-color:var(--cream)}
+.hero-cta-review .hero-cta-review__button:hover .hero-cta-review__arrow,
+.hero-cta-review .hero-cta-review__button:focus-visible .hero-cta-review__arrow{background-color:#f8d98c;transform:translateX(3px)}
+.product-path-cards .shv-cta-luxury--auto-arrow::after{background-size:22px 22px}
+@media(max-width:600px){
+  .hero-cta-review .hero-cta-review__button{min-height:54px;padding:6px 7px 6px 16px}
+  .hero-cta-review__button .hero-cta-review__arrow{width:38px;height:38px;min-width:38px;flex-basis:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-cta-review__button .hero-cta-review__arrow{transition:none}
+}
+
+/* Mobile hero and closing CTAs: keep the label and arrow together. */
+@media(max-width:600px){
+  .cover .hero-cta-review__options--selected{
+    justify-items:start;
+  }
+  body .cover .hero-cta-review__options--selected>a.shv-cta-option-b,
+  body .cover .hero-cta-review__options--selected>a.shv-cta-secondary-cream{
+    width:fit-content !important;
+    max-width:100%;
+    min-width:0;
+    min-height:52px;
+    padding:6px 7px 6px 17px;
+    justify-self:start;
+    justify-content:flex-start;
+    gap:12px;
+    white-space:nowrap;
+  }
+  body .cover .hero-cta-review__options--selected>a.shv-cta-option-b>span[aria-hidden="true"],
+  body .cover .hero-cta-review__options--selected>a.shv-cta-secondary-cream>span[aria-hidden="true"]{
+    width:36px;
+    height:36px;
+    flex:0 0 36px;
+  }
+  body .cover .hero-cta-review__options--selected>a.shv-cta-option-b>span[aria-hidden="true"]{
+    background-color:var(--shv-cta-champagne) !important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-position:center !important;
+    background-repeat:no-repeat !important;
+    background-size:21px 21px !important;
+    color:transparent !important;
+    font-size:0 !important;
+  }
+}
+@media(max-width:520px){
+  .finale{
+    height:clamp(405px,calc(100vw - 34px),435px);
+    min-height:405px;
+  }
+  .finale-copy{
+    top:clamp(62px,15vw,78px);
+  }
+  body .finale .finale-actions>a.shv-cta-luxury{
+    width:fit-content !important;
+    max-width:100% !important;
+    min-height:52px !important;
+    padding:6px 7px 6px 17px !important;
+    gap:12px !important;
+    border-color:var(--shv-cta-champagne) !important;
+    background:rgba(45,37,65,.94) !important;
+    color:#ffe598 !important;
+  }
+  body .finale .finale-actions>a.shv-cta-luxury>span[aria-hidden="true"]{
+    width:36px !important;
+    height:36px !important;
+    flex:0 0 36px !important;
+    background-size:21px 21px !important;
+  }
+  body .finale .finale-actions>a.shv-cta-luxury>span[aria-hidden="true"]{
+    background-color:var(--shv-cta-champagne) !important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-position:center !important;
+    background-repeat:no-repeat !important;
+    background-size:21px 21px !important;
+    color:transparent !important;
+    font-size:0 !important;
+  }
+}
+@media(max-width:380px){
+  .finale-copy{top:52px}
+}
+
+/* Compact the two mobile product introductions while keeping their images beside the copy. */
+@media(max-width:600px){
+  .manifesto{
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    grid-template-rows:auto 1fr;
+    gap:8px 12px;
+    min-height:0;
+    padding:24px 16px;
+    align-items:center;
+  }
+  .manifesto h2{
+    grid-column:1;
+    grid-row:1;
+    max-width:none;
+    margin:0;
+    font-size:clamp(29px,7.5vw,36px);
+    line-height:.96;
+  }
+  .manifesto-notes{
+    grid-column:1;
+    grid-row:2;
+    display:block;
+    max-width:none;
+    align-self:start;
+    padding:0;
+  }
+  .manifesto-notes p{
+    margin:0 0 10px;
+    font-size:12.5px;
+    line-height:1.42;
+  }
+  .manifesto-notes>.text-link{font-size:10.5px;line-height:1.3}
+  .manifesto-product{
+    position:relative;
+    grid-column:2;
+    grid-row:1/3;
+    justify-self:stretch;
+    align-self:center;
+    width:100%;
+    height:clamp(188px,50vw,218px);
+    max-width:none;
+    margin:0;
+    border-radius:12px;
+    object-fit:cover;
+    object-position:center;
+  }
+
+  .daily-spotlight{
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    grid-template-rows:auto auto;
+    gap:8px 14px;
+    min-height:0;
+    padding:24px 16px;
+    align-items:center;
+  }
+  .daily-spotlight__product{
+    grid-column:1;
+    grid-row:1/3;
+    justify-self:stretch;
+    align-self:center;
+    width:100%;
+    height:clamp(188px,50vw,218px);
+    max-width:none;
+    margin:0;
+    border-radius:12px;
+    object-fit:cover;
+    object-position:center;
+  }
+  .daily-spotlight>h2{
+    grid-column:2;
+    grid-row:1;
+    max-width:none;
+    margin:0;
+    font-size:clamp(28px,7vw,34px);
+    line-height:.94;
+  }
+  .daily-spotlight__notes{
+    grid-column:2;
+    grid-row:2;
+    max-width:none;
+    align-self:start;
+    padding:0;
+  }
+  .daily-spotlight__notes p{
+    margin:0 0 10px;
+    font-size:12.5px;
+    line-height:1.42;
+  }
+  .daily-spotlight__notes .text-link{font-size:10.5px;line-height:1.3}
+}
+
+/* Mobile footer uses the site's contour motif in its existing plum palette. */
+@media(max-width:700px){
+  html body .site-footer{
+    background-color:#2d2541 !important;
+    background-image:url("assets/footer-contours.svg"),linear-gradient(165deg,#2d2541 0%,#332943 58%,#261e36 100%) !important;
+    background-position:center top,center !important;
+    background-size:100% 100%,cover !important;
+    background-repeat:no-repeat,no-repeat !important;
+  }
+}
+
+/* Champagne ivory secondary actions for both formula cards. */
+body .product-path .product-path-cards a.shv-cta-luxury--auto-arrow{
+  background:#f5eee4 !important;
+  border-color:#d9bb79 !important;
+  color:#492847 !important;
+  box-shadow:0 6px 16px rgba(18,12,31,.13) !important;
+}
+body .product-path .product-path-cards a.shv-cta-luxury--auto-arrow::after{
+  background-color:#492847 !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23F5EEE4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+body .product-path .product-path-cards a.shv-cta-luxury--auto-arrow:hover,
+body .product-path .product-path-cards a.shv-cta-luxury--auto-arrow:focus-visible{
+  background:#fff8ee !important;
+  border-color:#f8d98c !important;
+  color:#492847 !important;
+  box-shadow:0 8px 19px rgba(18,12,31,.18) !important;
+}
+body .product-path .product-path-cards a.shv-cta-luxury--auto-arrow:hover::after,
+body .product-path .product-path-cards a.shv-cta-luxury--auto-arrow:focus-visible::after{
+  background-color:#492847 !important;
+}
+
+/* Match the finale's compact mobile action on desktop. */
+@media (min-width: 821px){
+  body .finale .finale-actions > a.shv-cta-luxury{
+    width:fit-content !important;
+    min-width:0 !important;
+    min-height:52px !important;
+    padding:6px 7px 6px 17px !important;
+    gap:12px !important;
+    border-color:#ddb76a !important;
+    background:rgba(45,37,65,.94) !important;
+    color:#ffe598 !important;
+    white-space:nowrap !important;
+  }
+  body .finale .finale-actions > a.shv-cta-luxury > span[aria-hidden="true"]{
+    width:36px !important;
+    height:36px !important;
+    flex:0 0 36px !important;
+    background-color:#ddb76a !important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-position:center !important;
+    background-repeat:no-repeat !important;
+    background-size:21px 21px !important;
+    color:transparent !important;
+    font-size:0 !important;
+  }
+  body .finale .finale-actions > a.shv-cta-luxury:hover,
+  body .finale .finale-actions > a.shv-cta-luxury:focus-visible{
+    background:#4f2850 !important;
+    border-color:#f8d98c !important;
+  }
+}
+
+/* Give the desktop hero primary action the same precise arrow as mobile. */
+@media(min-width:601px){
+  body .cover .hero-cta-review__options--selected>a.shv-cta-option-b>span[aria-hidden="true"]{
+    width:36px !important;
+    height:36px !important;
+    flex:0 0 36px !important;
+    background-color:#ddb76a !important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-position:center !important;
+    background-repeat:no-repeat !important;
+    background-size:21px 21px !important;
+    color:transparent !important;
+    font-size:0 !important;
+  }
+}
+
+/* Feather the colored sections over the artwork immediately above them on desktop. */
+@media(min-width:821px){
+  .manifesto,.daily-spotlight,.discovery,.fit-check,.product-path,
+  .visual-world,.films,.philosophy,.questions{
+    --section-overlap:clamp(12px,1.6vw,20px);
+    position:relative;
+    z-index:2;
+    margin-top:calc(-1 * var(--section-overlap));
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--section-overlap));
+    mask-image:linear-gradient(to bottom,transparent 0,#000 var(--section-overlap));
+  }
+  .manifesto{padding-top:calc(clamp(62px,7vw,104px) + var(--section-overlap))}
+  .daily-spotlight{padding-top:calc(clamp(62px,7vw,104px) + var(--section-overlap))}
+  .discovery{padding-top:calc(clamp(42px,4.5vw,66px) + var(--section-overlap))}
+  .fit-check{padding-top:calc(clamp(64px,7vw,108px) + var(--section-overlap))}
+  .product-path{padding-top:calc(clamp(48px,5vw,72px) + var(--section-overlap))}
+  .visual-world{padding-top:calc(clamp(68px,7vw,104px) + var(--section-overlap))}
+  .films{padding-top:calc(clamp(52px,5vw,78px) + var(--section-overlap))}
+  .philosophy{padding-top:calc(clamp(52px,5vw,76px) + var(--section-overlap))}
+  .questions{padding-top:calc(clamp(64px,6vw,92px) + var(--section-overlap))}
+  /* Reserve a small finish beneath the FAQ so the full botanical capsule art stays in frame. */
+  body #questions.questions{
+    padding-bottom:calc(clamp(64px,6vw,92px) + 90px);
+    background-position:right 22px bottom 0,center,center;
+    background-size:260px auto,auto,cover;
+  }
+}
+
+/* Carry the restrained desktop section joins through tablet and phone widths. */
+@media(max-width:820px){
+  .manifesto,.daily-spotlight,.discovery,.fit-check,.product-path,
+  .visual-world,.films,.philosophy,.questions{
+    --section-overlap:clamp(8px,2.4vw,12px);
+    position:relative;
+    z-index:2;
+    margin-top:calc(-1 * var(--section-overlap));
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--section-overlap));
+    mask-image:linear-gradient(to bottom,transparent 0,#000 var(--section-overlap));
+  }
 }
