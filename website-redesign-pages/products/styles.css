@@ -148,3 +148,13 @@ body .product-choice .product-copy a.shv-cta-option-b>span[aria-hidden="true"]{
     mask-image:linear-gradient(to bottom,transparent 0,#000 var(--section-overlap));
   }
 }
+
+/* Product card pricing shown consistently on mobile and desktop. */
+.product-copy{position:relative}
+.product-price{position:absolute;top:34px;right:clamp(24px,4vw,54px);display:flex;align-items:baseline;gap:9px;margin:0;color:var(--midnight);font-size:18px;line-height:1}
+.product-price strong{font-weight:700}
+.product-price del{color:#817b86;font-size:14px;text-decoration-thickness:1.5px}
+@media(max-width:760px){
+  .product-price{position:static;justify-content:flex-start;margin:8px 0 18px;font-size:16px}
+  .product-price del{font-size:13px}
+}

@@ -27,6 +27,26 @@
   }
 }
 
+/* Contact page refinements: horizontal secondary arrow and the homepage's
+   contour treatment on the mobile footer. */
+body .hero .hero-copy .button-row>a.shv-cta-secondary-cream>span[aria-hidden="true"]{
+  background-color:#e0d6ec !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  background-size:21px 21px !important;
+  color:transparent !important;
+  font-size:0 !important;
+}
+@media(max-width:820px){
+  body .site-footer{
+    background-image:url("../homepage/assets/footer-contours.svg"),linear-gradient(165deg,#2d2541 0%,#332943 58%,#261e36 100%) !important;
+    background-position:center top,center !important;
+    background-repeat:no-repeat !important;
+    background-size:cover,cover !important;
+  }
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 body { margin: 0; background: var(--cream); color: var(--midnight); font-family: Inter, Arial, sans-serif; font-size: 16px; line-height: 1.6; }
@@ -641,5 +661,24 @@ body .product-spotlight .product-spotlight__copy a.product-spotlight__cta.shv-ct
     margin-top:calc(-1 * var(--section-overlap));
     -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--section-overlap));
     mask-image:linear-gradient(to bottom,transparent 0,#000 var(--section-overlap));
+  }
+}
+
+/* Final Contact-page overrides. */
+body .hero .hero-copy .button-row>a.shv-cta-secondary-cream>span[aria-hidden="true"]{
+  background-color:#e0d6ec !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  background-size:21px 21px !important;
+  color:transparent !important;
+  font-size:0 !important;
+}
+@media(max-width:820px){
+  body .site-footer{
+    background-image:url("../homepage/assets/footer-contours.svg"),linear-gradient(165deg,#2d2541 0%,#332943 58%,#261e36 100%) !important;
+    background-position:center top,center !important;
+    background-repeat:no-repeat !important;
+    background-size:cover,cover !important;
   }
 }

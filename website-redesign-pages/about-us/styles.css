@@ -718,6 +718,34 @@ body .bf-product-benefits--cta li svg{
   }
 }
 
+/* Final About-page overrides. */
+body .hero .hero-cta>a.shv-cta-secondary-cream>span[aria-hidden="true"]{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  background-size:18px 18px !important;
+  color:transparent !important;
+  font-size:0 !important;
+}
+.chapter-note{color:#d5c5ee !important}
+.approach-copy li:first-child{
+  border-top-color:rgba(45,37,65,.1) !important;
+  background:#fffdfa !important;
+}
+
+/* About page refinements: use a horizontal arrow, a softer statement accent,
+   and a neutral Daily Slim approach card. */
+body .hero .hero-cta>a.shv-cta-secondary-cream>span[aria-hidden="true"]{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  background-size:18px 18px !important;
+  color:transparent !important;
+  font-size:0 !important;
+}
+.chapter-note{color:#d5c5ee}
+.approach-copy li:first-child{border-top-color:rgba(45,37,65,.1);background:#fffdfa}
+
 /* Visually align the footer wordmark with the support copy below it. */
 .footer-brand .brand-wordmark--footer img{
   transform:translateX(-23px);
@@ -1002,3 +1030,15 @@ body .approach-copy .product-links>a.text-link>span[aria-hidden="true"]{
     mask-image:linear-gradient(to bottom,transparent 0,#000 var(--section-overlap));
   }
 }
+
+/* Final About-page overrides. */
+body .hero .hero-cta>a.shv-cta-secondary-cream>span[aria-hidden="true"]{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6' fill='none' stroke='%23261B2D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  background-size:18px 18px !important;
+  color:transparent !important;
+  font-size:0 !important;
+}
+.chapter-note{color:#d5c5ee !important}
+.approach-copy li:first-child{border-top-color:rgba(45,37,65,.1) !important;background:#fffdfa !important}
